@@ -12,6 +12,7 @@ GitHub Pages site for Harden Systems. The homepage is a mobile-first Amazon prod
    - `link` — the exact affiliate URL (`amzn.to`, `a.co`, or `amazon.com`)
    - `image` — `/assets/products/your-file.jpg` (leave blank for a text card)
    - `image_fit` — `contain` for product shots, `cover` for photos
+   - `group` — `featured` for the top grid, `parts` for RO System & DIY Parts
    - `guide` — optional related write-up path
    - `order` — lower numbers show first
 4. Commit. The homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read this file.
