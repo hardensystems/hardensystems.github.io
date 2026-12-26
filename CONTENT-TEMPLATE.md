@@ -59,7 +59,7 @@ and reference it with a `thumbnail:` field instead of `video_id`.
 ## Adding a product to the homepage grid
 
 Homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read `_data/products.yml`.
-Copy one product block, paste the affiliate link, set `group` (`featured` or `parts`) and `order`, and commit.
+Copy one product block, paste the affiliate link, set `group` (`featured` or `parts`), `keywords`, and `order`, and commit.
 If the write-up features that product, add:
 
 ```

@@ -1,4 +1,12 @@
-<a class="product-card" href="{{ product.link }}" target="_blank" rel="noopener noreferrer sponsored">
+{% assign search_blob = product.title | append: " " | append: product.subtitle | append: " " | append: product.keywords | append: " " | append: product.group %}
+<a class="product-card reveal"
+   href="{{ product.link }}"
+   target="_blank"
+   rel="noopener noreferrer sponsored"
+   data-search="{{ search_blob | escape }}"
+   data-track-product="{{ product.title | escape }}"
+   data-track-section="{{ product.group | default: 'featured' | escape }}"
+   data-track-url="{{ product.link | escape }}">
   <div class="product-card-img{% if product.image_fit == 'cover' %} is-cover{% endif %}{% unless product.image and product.image != "" %} is-fallback{% endunless %}">
     {% if product.image and product.image != "" %}
     <img src="{% if product.image contains 'http' %}{{ product.image }}{% else %}{{ product.image | relative_url }}{% endif %}" alt="{{ product.title | escape }}">
@@ -7,7 +15,10 @@
     {% endif %}
   </div>
   <div class="product-card-body">
-    <span class="product-card-kicker">Amazon</span>
+    <span class="product-card-meta">
+      <span class="product-card-kicker">{% if product.order < 10 %}0{% endif %}{{ product.order }} · {% if product.group == 'parts' %}RO Parts{% else %}Everyday{% endif %}</span>
+      <span class="product-card-arrow" aria-hidden="true">→</span>
+    </span>
     <span class="product-card-title">{{ product.title }}</span>
     {% if product.subtitle %}<span class="product-card-sub">{{ product.subtitle }}</span>{% endif %}
   </div>

@@ -2,19 +2,41 @@
 {% assign featured_products = products | where: "group", "featured" %}
 {% assign parts_products = products | where: "group", "parts" %}
 
-<div class="product-grid">
-  {% for product in featured_products %}
-  {% include product-card.html %}
-  {% endfor %}
-</div>
+<div class="product-browser" data-product-browser>
+  <div class="product-search">
+    <label class="visually-hidden" for="product-search">Search products</label>
+    <input id="product-search"
+           type="search"
+           data-product-search-input
+           placeholder="Search the gear"
+           autocomplete="off"
+           enterkeyhint="search">
+    <button class="product-search-clear" type="button" data-product-search-clear hidden>Clear</button>
+  </div>
 
-{% if parts_products.size > 0 %}
-<div class="product-group-head">
-  <h3>RO System &amp; DIY Parts</h3>
+  <div class="product-search-empty" data-product-search-empty hidden>
+    No matching items — <a href="{{ site.data.storefront.link }}"
+       target="_blank"
+       rel="noopener noreferrer sponsored"
+       data-track-product="Amazon Storefront"
+       data-track-section="search-empty"
+       data-track-url="{{ site.data.storefront.link | escape }}">browse full Amazon Storefront</a>
+  </div>
+
+  <div class="product-grid" data-product-group="featured">
+    {% for product in featured_products %}
+    {% include product-card.html %}
+    {% endfor %}
+  </div>
+
+  {% if parts_products.size > 0 %}
+  <div class="product-group-head" data-product-group-head="parts">
+    <h3>RO System &amp; DIY Parts</h3>
+  </div>
+  <div class="product-grid" data-product-group="parts">
+    {% for product in parts_products %}
+    {% include product-card.html %}
+    {% endfor %}
+  </div>
+  {% endif %}
 </div>
-<div class="product-grid">
-  {% for product in parts_products %}
-  {% include product-card.html %}
-  {% endfor %}
-</div>
-{% endif %}

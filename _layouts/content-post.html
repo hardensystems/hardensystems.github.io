@@ -17,7 +17,7 @@ layout: default
   {% if page.affiliate_link %}
   <div class="affiliate-cta">
     <p>{{ page.affiliate_text | default: "The product from this guide:" }}</p>
-    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored">{{ page.affiliate_label | default: "Shop on Amazon" }}</a>
+    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="{{ page.title | escape }}" data-track-section="guide-cta" data-track-url="{{ page.affiliate_link | escape }}">{{ page.affiliate_label | default: "Shop on Amazon" }}</a>
     {% include amazon-disclosure.html %}
   </div>
   {% endif %}
@@ -31,7 +31,7 @@ layout: default
     <p>{{ page.affiliate_text | default: "Parts and tools from this guide:" }}</p>
     <ul class="affiliate-list">
       {% for item in page.affiliate_links %}
-      <li><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer sponsored">{{ item.title }}</a></li>
+      <li><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="{{ item.title | escape }}" data-track-section="guide-parts" data-track-url="{{ item.link | escape }}">{{ item.title }}</a></li>
       {% endfor %}
     </ul>
     {% include amazon-disclosure.html %}
@@ -39,7 +39,7 @@ layout: default
   {% elsif page.affiliate_link %}
   <div class="affiliate-cta">
     <p>{{ page.affiliate_text | default: "Grab what you need for this one:" }}</p>
-    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored">{{ page.affiliate_label | default: "Check current price on Amazon" }}</a>
+    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="{{ page.title | escape }}" data-track-section="guide-footer-cta" data-track-url="{{ page.affiliate_link | escape }}">{{ page.affiliate_label | default: "Check current price on Amazon" }}</a>
     {% include amazon-disclosure.html %}
   </div>
   {% endif %}

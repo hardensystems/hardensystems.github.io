@@ -19,7 +19,7 @@ description: Lucas Harden of Harden Systems. Shop the Amazon products from the v
 </div>
 
 {% include amazon-disclosure.html %}
-<a class="btn btn-store" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored">Open the full Amazon Storefront</a>
+<a class="btn btn-store" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="Amazon Storefront" data-track-section="lucas-hero" data-track-url="{{ site.data.storefront.link | escape }}">Open the full Amazon Storefront</a>
 
 <section class="hub-section" aria-labelledby="lucas-products-heading">
   <div class="section-head">

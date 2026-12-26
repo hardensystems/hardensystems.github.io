@@ -17,7 +17,7 @@ description: Amber Harden, author of Battle of the Mind, and Radiant Faces face 
   <div class="rule"></div>
 </div>
 <div class="shop-grid">
-  <a class="shop-card" href="https://www.amazon.com/Battle-Mind-Amber-Harden/dp/B0H3F2VDJC/" target="_blank" rel="noopener noreferrer sponsored">
+  <a class="shop-card" href="https://www.amazon.com/Battle-Mind-Amber-Harden/dp/B0H3F2VDJC/" target="_blank" rel="noopener noreferrer sponsored" data-track-product="Battle of the Mind" data-track-section="amber" data-track-url="https://www.amazon.com/Battle-Mind-Amber-Harden/dp/B0H3F2VDJC/">
     <div class="shop-card-img"><img src="{{ '/assets/BOTM%20Sq.png' | relative_url }}"></div>
     <div class="shop-card-title">Battle of the Mind</div>
     <div class="shop-card-sub">Amber's devotional</div>

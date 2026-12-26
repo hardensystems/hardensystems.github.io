@@ -2,6 +2,7 @@
 # and /lucas-harden/shop/. Add a new product by copying one block below.
 # Keep the original affiliate URL exactly as issued (amzn.to, a.co, or amazon.com).
 # group: featured shows first; group: parts sits under "RO System & DIY Parts".
+# keywords: extra search terms for the live product search.
 
 - title: Ultrasonic Retainer Cleaner
   subtitle: The 48kHz tank I actually use
@@ -9,6 +10,7 @@
   image: "/assets/products/retainer-cleaner.jpg"
   image_fit: contain
   group: featured
+  keywords: "retainer nightguard ultrasonic clelifove dental"
   guide: "/lucas-harden/content/best-retainer-cleaner-review/"
   order: 1
 
@@ -18,6 +20,7 @@
   image: "/assets/products/yolink-sensors.jpg"
   image_fit: contain
   group: featured
+  keywords: "leak water sensor smart home yolink hub alarm"
   guide: "/lucas-harden/content/yolink-water-leak-sensor-setup/"
   order: 2
 
@@ -27,6 +30,7 @@
   image: "/assets/products/electrolyte-ingredients.jpg"
   image_fit: contain
   group: featured
+  keywords: "electrolyte salt potassium magnesium dextrose trace minerals recipe"
   guide: "/electrolytes/"
   order: 3
 
@@ -36,6 +40,7 @@
   image: "/assets/products/apec-ro-90.jpg"
   image_fit: contain
   group: featured
+  keywords: "reverse osmosis ro water filter apec under sink"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 4
 
@@ -45,6 +50,7 @@
   image: "/assets/products/boot-tray.jpg"
   image_fit: contain
   group: featured
+  keywords: "boot tray shoe mat leak drip waterproof"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 5
 
@@ -54,6 +60,7 @@
   image: "/assets/products/apec-filter-set.jpg"
   image_fit: contain
   group: parts
+  keywords: "filter cartridge replacement sediment carbon membrane apec"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 6
 
@@ -63,6 +70,7 @@
   image: "/assets/products/pipe-cutter.jpg"
   image_fit: contain
   group: parts
+  keywords: "pipe cutter tubing tool ratchet plumbing"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 7
 
@@ -72,6 +80,7 @@
   image: "/assets/products/ptfe-tape.jpg"
   image_fit: contain
   group: parts
+  keywords: "ptfe teflon thread tape fitting seal plumbing"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 8
 
@@ -81,6 +90,7 @@
   image: "/assets/products/apec-o-rings.jpg"
   image_fit: contain
   group: parts
+  keywords: "o-ring seal housing gasket apec filter"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 9
 
@@ -90,5 +100,6 @@
   image: "/assets/products/ro-tubing.jpg"
   image_fit: contain
   group: parts
+  keywords: "tubing hose line 1/4 nsf reverse osmosis"
   guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
   order: 10

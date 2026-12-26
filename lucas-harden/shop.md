@@ -20,7 +20,7 @@ description: Amazon products, the Harden Systems storefront, and other recommend
 
 <div class="section-head">
   <h2>Amazon products</h2>
-  <a class="text-link" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored">Full storefront</a>
+  <a class="text-link" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="Amazon Storefront" data-track-section="shop-heading" data-track-url="{{ site.data.storefront.link | escape }}">Full storefront</a>
 </div>
 {% include product-grid.html %}
 
@@ -31,7 +31,7 @@ description: Amazon products, the Harden Systems storefront, and other recommend
   {% assign shop_items = site.shop | sort: "order" %}
   {% for item in shop_items %}
   {% unless item.link contains "a.co/d/0aMQtNqx" %}
-  <a class="shop-card" href="{{ item.link }}" target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %} sponsored{% endif %}">
+  <a class="shop-card" href="{{ item.link }}" target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %} sponsored{% endif %}" data-track-product="{{ item.title | escape }}" data-track-section="shop-other" data-track-url="{{ item.link | escape }}">
     <div class="shop-card-img"><img src="{{ item.logo | relative_url }}" alt="{{ item.title }}"></div>
     <div class="shop-card-title">{{ item.title }}</div>
     <div class="shop-card-sub">{{ item.description }}</div>
