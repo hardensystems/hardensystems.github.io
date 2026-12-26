@@ -15,11 +15,10 @@
     {% endif %}
   </div>
   <div class="product-card-body">
-    <span class="product-card-meta">
-      <span class="product-card-kicker">{% if product.order < 10 %}0{% endif %}{{ product.order }} · {% if product.group == 'parts' %}RO Parts{% else %}Everyday{% endif %}</span>
+    <span class="product-card-title-row">
+      <span class="product-card-title">{{ product.title }}</span>
       <span class="product-card-arrow" aria-hidden="true">→</span>
     </span>
-    <span class="product-card-title">{{ product.title }}</span>
     {% if product.subtitle %}<span class="product-card-sub">{{ product.subtitle }}</span>{% endif %}
   </div>
 </a>
