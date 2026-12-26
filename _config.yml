@@ -24,8 +24,15 @@ defaults:
 
 plugins: []
 
+# Optional click analytics. Uncomment one block and fill in your ID.
+# goatcounter_code: your-goatcounter-code
+# plausible_domain: hardensystems.com
+# ga4_id: G-XXXXXXXXXX
+
 exclude:
   - README.md
   - Gemfile
+  - Gemfile.lock
   - CONTENT-TEMPLATE.md
   - SHOP-TEMPLATE.md
+  - vendor

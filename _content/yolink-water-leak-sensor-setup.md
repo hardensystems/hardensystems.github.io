@@ -4,6 +4,10 @@ date: 2026-05-07
 tags: [diy]
 platform: "YouTube"
 video_id: "32rPHPXrZsg"
+description: "Where I placed YoLink water leak sensors after an RO leak, including the tray under the reverse osmosis system and the other spots around the house."
+affiliate_link: "https://amzn.to/424xPFJ"
+affiliate_label: "Shop the YoLink sensor kit"
+affiliate_text: "The leak sensors from this setup:"
 ---
 
 A slow leak from our reverse-osmosis system ruined board games and shelving before I spotted it. After [fixing the RO system](/lucas-harden/content/apec-ro-90-leaking-fix/), I wanted a warning on my phone the next time water started collecting.

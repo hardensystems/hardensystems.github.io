@@ -2,6 +2,7 @@
 title: Content
 layout: default
 permalink: /lucas-harden/content/
+description: "Harden Systems guides filed by topic: DIY, recipes, fitness, finance, reviews, and tech tips."
 ---
 <h1 class="page-title">Content</h1>
 <p class="page-sub">Everything filed by topic. New pieces get tagged and added here as they're made.</p>

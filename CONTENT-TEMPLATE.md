@@ -55,3 +55,17 @@ video_id: "XXXXXXXXXXX"
 
 No auto-thumbnail available — screenshot the post, upload it to /assets/,
 and reference it with a `thumbnail:` field instead of `video_id`.
+
+## Adding a product to the homepage grid
+
+Homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read `_data/products.yml`.
+Copy one product block, paste the affiliate link, set `group` (`featured` or `parts`), `keywords`, and `order`, and commit.
+If the write-up features that product, add:
+
+```
+affiliate_link: "https://amzn.to/XXXXXXX"
+affiliate_label: "Shop on Amazon"
+```
+
+The post layout will show the Amazon button and the required disclosure:
+“As an Amazon Associate I earn from qualifying purchases.”
