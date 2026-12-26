@@ -1,0 +1,83 @@
+# Single source of truth for Amazon products on the homepage, /lucas-harden/,
+# and /lucas-harden/shop/. Add a new product by copying one block below.
+# Keep the original affiliate URL exactly as issued (amzn.to, a.co, or amazon.com).
+
+- title: Ultrasonic Retainer Cleaner
+  subtitle: Clelifove 48kHz stainless tank
+  link: "https://amzn.to/4u5K29H"
+  image: "/assets/products/retainer-cleaner.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/best-retainer-cleaner-review/"
+  order: 1
+
+- title: YoLink Water Sensors
+  subtitle: 4-pack leak kit with hub
+  link: "https://amzn.to/424xPFJ"
+  image: "/assets/products/yolink-sensors.jpg"
+  image_fit: cover
+  guide: "/lucas-harden/content/yolink-water-leak-sensor-setup/"
+  order: 2
+
+- title: APEC RO-90 System
+  subtitle: 5-stage reverse osmosis
+  link: "https://amzn.to/3PfzbdR"
+  image: "/assets/products/apec-ro-90.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 3
+
+- title: Electrolyte Ingredients
+  subtitle: Salt, potassium, magnesium, dextrose
+  link: "https://www.amazon.com/shop/lucaszh/list/C2NOS2O6MKH4?tag=onamzlucaszh-20&ref_=hype_hm_sf_e&ccs_id=1b554371-d33e-4d9e-955a-7ae3ee31d7f6"
+  image: "/assets/amazon.jpg"
+  image_fit: contain
+  guide: "/electrolytes/"
+  order: 4
+
+- title: APEC Filter Set
+  subtitle: FILTER-MAX90 replacement pack
+  link: "https://amzn.to/4tbxbBs"
+  image: "/assets/products/apec-filter-set.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 5
+
+- title: Boot Tray
+  subtitle: Raised-edge leak tray
+  link: "https://amzn.to/3QLDXjE"
+  image: "/assets/products/boot-tray.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 6
+
+- title: APEC O-Rings
+  subtitle: 3-pack housing seals
+  link: "https://amzn.to/4f1ouWC"
+  image: "/assets/products/apec-o-rings.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 7
+
+- title: PTFE Thread Tape
+  subtitle: Mill-Rose Blue Monster
+  link: "https://amzn.to/3QHFWWi"
+  image: "/assets/products/ptfe-tape.jpg"
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 8
+
+- title: Ratcheting Pipe Cutter
+  subtitle: Cuts PVC, PEX, and tubing
+  link: "https://amzn.to/4tdd8m6"
+  image: ""
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 9
+
+- title: 1/4" RO Tubing
+  subtitle: 30 ft NSF-certified hose
+  link: "https://amzn.to/4t6NSOk"
+  image: ""
+  image_fit: contain
+  guide: "/lucas-harden/content/apec-ro-90-leaking-fix/"
+  order: 10

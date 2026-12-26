@@ -1,9 +1,12 @@
 ---
 title: Shop
 layout: default
+permalink: /lucas-harden/shop/
+description: Amazon products, the Harden Systems storefront, and other recommendations from Lucas Harden.
 ---
 <h1 class="page-title">Shop</h1>
-<p class="page-sub">Everything I use, build, and recommend.</p>
+<p class="page-sub">Everything I use, build, and recommend. Product cards open Amazon.</p>
+{% include amazon-disclosure.html %}
 
 <div class="social-row">
   <a href="https://youtube.com/@hardensystems" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
@@ -15,51 +18,33 @@ layout: default
   <a href="https://linkedin.com/in/hardensystems" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
 </div>
 
-{% assign featured_items = site.shop | where: "featured", true %}
-{% if featured_items.size > 0 %}
-<div class="divider">
-  <div class="tick"></div>
-  <h2>Featured</h2>
-  <div class="rule"></div>
+<div class="section-head">
+  <h2>Amazon products</h2>
+  <a class="text-link" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored">Full storefront</a>
+</div>
+{% include product-grid.html %}
+
+<div class="section-head" style="margin-top:36px">
+  <h2>Other recommendations</h2>
 </div>
 <div class="shop-grid">
-  {% for item in featured_items %}
-  <a class="shop-card" href="{{ item.url }}" target="_blank" rel="noopener">
-    <div class="shop-card-img"><img src="{{ item.logo | relative_url }}"></div>
+  {% assign shop_items = site.shop | sort: "order" %}
+  {% for item in shop_items %}
+  {% unless item.link contains "a.co/d/0aMQtNqx" %}
+  <a class="shop-card" href="{{ item.link }}" target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %} sponsored{% endif %}">
+    <div class="shop-card-img"><img src="{{ item.logo | relative_url }}" alt="{{ item.title }}"></div>
     <div class="shop-card-title">{{ item.title }}</div>
     <div class="shop-card-sub">{{ item.description }}</div>
   </a>
+  {% endunless %}
   {% endfor %}
 </div>
-{% endif %}
-
-{% assign regular_items = site.shop | where_exp: "item", "item.featured != true" %}
-{% assign grouped = regular_items | group_by: "category" %}
-{% for group in grouped %}
-<div class="divider">
-  <div class="tick"></div>
-  <h2>{{ group.name }}</h2>
-  <div class="rule"></div>
-</div>
-<div class="shop-grid">
-  {% for item in group.items %}
-  <a class="shop-card" href="{{ item.url }}" target="_blank" rel="noopener">
-    <div class="shop-card-img"><img src="{{ item.logo | relative_url }}"></div>
-    <div class="shop-card-title">{{ item.title }}</div>
-    <div class="shop-card-sub">{{ item.description }}</div>
-  </a>
-  {% endfor %}
-</div>
-{% endfor %}
 
 <div class="divider">
-  <div class="tick"></div>
   <h2>Looking for something else?</h2>
   <div class="rule"></div>
 </div>
 <a class="door" href="{{ '/lucas-harden/content/' | relative_url }}" style="display:block;max-width:400px">
-  <h3>Content</h3>
+  <h3>Guides</h3>
   <span class="sub">DIY, recipes, fitness, finance</span>
 </a>
-
-<p style="color:var(--text-soft);font-size:13px;margin-top:24px">Some links above are affiliate/referral links — using them may earn me a commission or reward at no extra cost to you.</p>

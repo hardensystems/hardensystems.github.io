@@ -4,6 +4,10 @@ date: 2026-08-18
 tags: [review]
 platform: "YouTube"
 video_id: "CWmlx1aEh8E"
+description: "How Earl Nightingale's The Strangest Secret and a 30-day goal card helped me finish the MES Method spreadsheet and put it online."
+affiliate_link: "https://a.co/d/0aJO43aw"
+affiliate_label: "See the recommended reading list"
+affiliate_text: "The book from this review, plus the rest of the reading list:"
 ---
 
 I wanted to finish my MES Method training spreadsheet and give it a home online. Earl Nightingale’s *The Strangest Secret* gave me a way to keep that one goal in view for 30 days.

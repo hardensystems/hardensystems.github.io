@@ -1,27 +1,31 @@
-# Harden Systems — Site Setup
+# Harden Systems — hardensystems.com
 
-## One-time setup
+GitHub Pages site for Harden Systems. The homepage is a mobile-first Amazon product hub. Guides live in `_content/`. Amber Harden’s pages stay under `/amber-harden/`.
 
-1. Create a new GitHub repository named exactly: hardensystems.github.io
-   (this exact naming makes GitHub Pages host it automatically)
-2. Upload every file/folder in this package into that repo, keeping the
-   same folder structure (drag-and-drop works in GitHub's web UI —
-   just make sure folders like _layouts and _content stay intact).
-3. In the repo, go to Settings -> Pages
-4. Under "Build and deployment," source should be "Deploy from a branch,"
-   branch "main," folder "/ (root)" -- save.
-5. Wait 1-2 minutes. Your site will be live at
-   https://[your-github-username].github.io
-6. To use hardensystems.com instead: in the repo, add a file at the root
-   called "CNAME" containing just: hardensystems.com
-   Then in Porkbun, point the domain's DNS at GitHub Pages instead of
-   forwarding to allmylinks (ask Claude for the exact DNS records when
-   you're ready for this step).
+## Add a new Amazon product
+
+1. If you have a product photo, drop it in `assets/products/`.
+2. Open `_data/products.yml`.
+3. Copy an existing block and fill in:
+   - `title` — short name for the card
+   - `subtitle` — one line of context
+   - `link` — the exact affiliate URL (`amzn.to`, `a.co`, or `amazon.com`)
+   - `image` — `/assets/products/your-file.jpg` (leave blank for a text card)
+   - `image_fit` — `contain` for product shots, `cover` for photos
+   - `guide` — optional related write-up path
+   - `order` — lower numbers show first
+4. Commit. The homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read this file.
+
+The Amazon Storefront URL lives in `_data/storefront.yml`.
 
 ## Publishing new content
 
-See CONTENT-TEMPLATE.md for the exact steps and a copy-paste template.
-Short version: write the piece, save it in _content/, upload to GitHub,
-done. Site rebuilds itself automatically.
+See `CONTENT-TEMPLATE.md`. Short version: save the write-up in `_content/`, commit, and the site rebuilds. New guides show up on the homepage, `/archive/`, and the matching topic page.
 
+## Local preview
 
+```bash
+bundle exec jekyll serve
+```
+
+GitHub Pages builds from `main` with no extra plugins.

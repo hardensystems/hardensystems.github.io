@@ -4,6 +4,10 @@ date: 2026-03-03
 tags: [review]
 platform: "YouTube"
 video_id: "5WKHOL70oio"
+description: "My first impression of the Clelifove ultrasonic retainer cleaner, including the stainless tank, DIY vinegar solution, and who it is actually worth it for."
+affiliate_link: "https://amzn.to/4u5K29H"
+affiliate_label: "Check current price on Amazon"
+affiliate_text: "The ultrasonic cleaner from this review:"
 ---
 
 [Watch the short version on YouTube](https://www.youtube.com/shorts/ZUFuW9JtxSU)
@@ -36,9 +40,3 @@ It didn't produce a flawless, streak-free result every time — there was occasi
 
 For the price, this is a genuinely solid upgrade for anyone who wears retainers or other oral appliances and wants a cleaning method that doesn't rely on synthetic chemical tablets. The food-grade stainless tank is the real differentiator — it's what makes the non-toxic, DIY-solution approach possible in the first place.
 
-<div class="affiliate-cta">
-<p>Everything I used for this:</p>
-<a class="btn" href="https://amzn.to/4u5K29H" target="_blank" rel="noopener">Check Current Price on Amazon</a>
-</div>
-
-<p style="color:var(--text-soft);font-size:13px">This post contains affiliate links. As an Amazon Associate, I earn from qualifying purchases at no additional cost to you.</p>

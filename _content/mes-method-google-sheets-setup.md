@@ -4,6 +4,7 @@ date: 2026-08-12
 tags: [fitness]
 platform: "YouTube"
 video_id: "_ugnLCFv-_4"
+description: "Set up the MES Method Google Sheets workbook: make a copy, choose Block 1, log the next session, and check the dashboard."
 ---
 
 The MES Method workbook has 84 sessions laid out across 12 weeks. I built it around mobility, engine, and strength, with about an hour of training each day. Here’s what to set before logging your first workout.

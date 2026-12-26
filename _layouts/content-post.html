@@ -1,25 +1,46 @@
 ---
 layout: default
 ---
-<h1 class="page-title">{{ page.title }}</h1>
-<p class="post-meta">
-  {% if page.tags %}{{ page.tags | join: " · " }}{% endif %}
-  {% if page.date %} &middot; {{ page.date | date: "%B %-d, %Y" }}{% endif %}
-</p>
+<article class="post">
+  <p class="post-kicker">{% if page.tags %}{{ page.tags | join: " · " }}{% endif %}{% if page.platform %} · {{ page.platform }}{% endif %}</p>
+  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="post-meta">
+    {% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}
+  </p>
 
-{% if page.video_id and page.platform == "YouTube" %}
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:28px">
-  <iframe src="https://www.youtube.com/embed/{{ page.video_id }}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
-</div>
-{% endif %}
+  {% if page.video_id and page.platform == "YouTube" %}
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/{{ page.video_id }}" title="{{ page.title }}" allowfullscreen></iframe>
+  </div>
+  {% endif %}
 
-<div class="post-body">
-  {{ content }}
-</div>
+  {% if page.affiliate_link %}
+  <div class="affiliate-cta">
+    <p>{{ page.affiliate_text | default: "The product from this guide:" }}</p>
+    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored">{{ page.affiliate_label | default: "Shop on Amazon" }}</a>
+    {% include amazon-disclosure.html %}
+  </div>
+  {% endif %}
 
-{% if page.affiliate_link %}
-<div class="affiliate-cta">
-  <p>{{ page.affiliate_text | default: "Grab what you need for this one:" }}</p>
-  <a class="btn" href="{{ page.affiliate_link }}">{{ page.affiliate_label | default: "Shop this" }}</a>
-</div>
-{% endif %}
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  {% if page.affiliate_links %}
+  <div class="affiliate-cta">
+    <p>{{ page.affiliate_text | default: "Parts and tools from this guide:" }}</p>
+    <ul class="affiliate-list">
+      {% for item in page.affiliate_links %}
+      <li><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer sponsored">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% include amazon-disclosure.html %}
+  </div>
+  {% elsif page.affiliate_link %}
+  <div class="affiliate-cta">
+    <p>{{ page.affiliate_text | default: "Grab what you need for this one:" }}</p>
+    <a class="btn" href="{{ page.affiliate_link }}" target="_blank" rel="noopener noreferrer sponsored">{{ page.affiliate_label | default: "Check current price on Amazon" }}</a>
+    {% include amazon-disclosure.html %}
+  </div>
+  {% endif %}
+</article>

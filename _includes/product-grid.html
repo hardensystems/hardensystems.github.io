@@ -1,0 +1,19 @@
+{% assign products = site.data.products | sort: "order" %}
+<div class="product-grid">
+  {% for product in products %}
+  <a class="product-card" href="{{ product.link }}" target="_blank" rel="noopener noreferrer sponsored">
+    <div class="product-card-img{% if product.image_fit == 'cover' %} is-cover{% endif %}{% unless product.image and product.image != "" %} is-fallback{% endunless %}">
+      {% if product.image and product.image != "" %}
+      <img src="{% if product.image contains 'http' %}{{ product.image }}{% else %}{{ product.image | relative_url }}{% endif %}" alt="{{ product.title }}">
+      {% else %}
+      <span class="product-fallback">{{ product.title }}</span>
+      {% endif %}
+    </div>
+    <div class="product-card-body">
+      <span class="product-card-kicker">Amazon</span>
+      <span class="product-card-title">{{ product.title }}</span>
+      {% if product.subtitle %}<span class="product-card-sub">{{ product.subtitle }}</span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
