@@ -228,6 +228,134 @@ a{color:var(--graphite)}
 }
 .product-search-empty a{color:var(--graphite);font-weight:700}
 
+.category-doors{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.category-door{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:92px;
+  padding:18px 16px;
+  background:var(--white);
+  border:1px solid var(--hairline);
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--graphite);
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.category-door:hover,.category-door:focus-visible{
+  border-color:rgba(181,192,206,.8);
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(39,42,47,.08);
+}
+.category-door-title{font-size:15px;font-weight:800;line-height:1.3}
+.category-door-count{color:var(--graphite-soft);font-size:12px;font-weight:600}
+
+.catalog-section{padding-top:28px}
+.catalog-toolbar{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:0 0 14px;
+}
+.catalog-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.catalog-pill,
+.catalog-repeat,
+.catalog-sort select{
+  min-height:38px;
+  padding:0 12px;
+  border:1px solid var(--hairline);
+  border-radius:999px;
+  background:var(--white);
+  color:var(--graphite);
+  font:700 12px var(--sans);
+  cursor:pointer;
+}
+.catalog-pill.is-active,
+.catalog-repeat.is-active{
+  background:var(--graphite);
+  border-color:var(--graphite);
+  color:var(--snow);
+}
+.catalog-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.catalog-sort select{
+  border-radius:10px;
+  padding-right:28px;
+}
+.catalog-status{
+  margin:0 0 10px;
+  color:var(--graphite-soft);
+  font-size:13px;
+  font-weight:600;
+}
+.catalog-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.catalog-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  background:var(--white);
+  border:1px solid var(--hairline);
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--graphite);
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.catalog-row:hover,.catalog-row:focus-visible{
+  border-color:rgba(181,192,206,.8);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(39,42,47,.06);
+}
+.catalog-row-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.catalog-row-title{font-size:14px;font-weight:800;line-height:1.35}
+.catalog-row-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.catalog-tag,
+.catalog-badge{
+  display:inline-flex;
+  align-items:center;
+  min-height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.catalog-tag{
+  background:var(--snow);
+  color:var(--graphite-soft);
+  border:1px solid var(--hairline);
+}
+.catalog-badge{
+  background:rgba(39,42,47,.06);
+  color:var(--graphite);
+}
+.catalog-row-arrow{
+  color:var(--silver-dim);
+  font-size:16px;
+  flex-shrink:0;
+}
+.catalog-row:hover .catalog-row-arrow,
+.catalog-row:focus-visible .catalog-row-arrow{color:var(--graphite)}
+.catalog-more-wrap{margin-top:14px}
+.catalog-more[hidden]{display:none !important}
+
 .product-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -645,6 +773,8 @@ input.form-control,
 @media(min-width:760px){
   .product-grid[data-product-group="featured"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .product-grid[data-product-group="parts"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .category-doors{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .catalog-toolbar{flex-direction:row;align-items:flex-start;justify-content:space-between}
   .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .latest-thumb{width:220px}
   .hub-hero{padding-top:28px}
@@ -662,10 +792,10 @@ input.form-control,
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.product-card,.offer-card,.creator-card,.door,.shop-card,.thumb-card,.product-card-arrow,.reveal{
+  .btn,.product-card,.offer-card,.creator-card,.door,.shop-card,.thumb-card,.product-card-arrow,.reveal,.category-door,.catalog-row{
     transition:none;
   }
-  .btn:hover,.product-card:hover,.offer-card:hover,.creator-card:hover,.door:hover,.shop-card:hover{
+  .btn:hover,.product-card:hover,.offer-card:hover,.creator-card:hover,.door:hover,.shop-card:hover,.category-door:hover,.catalog-row:hover{
     transform:none;
   }
   .js .reveal{opacity:1;transform:none}

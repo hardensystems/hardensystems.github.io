@@ -59,7 +59,9 @@ and reference it with a `thumbnail:` field instead of `video_id`.
 ## Adding a product to the homepage grid
 
 Homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read `_data/products.yml`.
-Copy one product block, paste the affiliate link, set `group` (`featured` or `parts`), `keywords`, and `order`, and commit.
+Copy one product block, paste the affiliate link, set `group` (`featured` for the high-click grid, `parts` for RO System & DIY Parts), `keywords`, and `order`, and commit.
+Keep existing `amzn.to` links as issued. New Amazon items use `https://www.amazon.com/dp/<ASIN>?tag=lucaszh-20`.
+The broader 1,522-item catalog is `assets/data/catalog.json`.
 If the write-up features that product, add:
 
 ```

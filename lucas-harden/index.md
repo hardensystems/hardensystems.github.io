@@ -23,11 +23,14 @@ description: Lucas Harden of Harden Systems. Shop the Amazon products from the v
 
 <section class="hub-section" aria-labelledby="lucas-products-heading">
   <div class="section-head">
-    <h2 id="lucas-products-heading">Featured products</h2>
-    <a class="text-link" href="{{ '/lucas-harden/shop/' | relative_url }}">Shop page</a>
+    <h2 id="lucas-products-heading">Highlighted products</h2>
+    <a class="text-link" href="{{ '/lucas-harden/shop/' | relative_url }}#catalog">Shop page</a>
   </div>
-  {% include product-grid.html %}
+  {% include product-grid.html search_id="lucas" %}
 </section>
+
+{% include category-doors.html heading_id="lucas-categories-heading" %}
+{% include catalog-browser.html heading_id="lucas-catalog-heading" %}
 
 <section class="hub-section hub-secondary" aria-labelledby="lucas-offers-heading">
   <div class="section-head">
