@@ -4,6 +4,7 @@ layout: default
 description: Automatically archive Gmail older than 30 days and keep starred emails in your inbox.
 permalink: /gmail/
 date: 2026-11-20
+updated: 2026-12-27
 tags: [tech-tips]
 ---
 <main>
@@ -58,6 +59,7 @@ container.querySelector('.row-form').style.display = 'none';
   </header>
 
   <article style="max-width: 68ch; margin-inline: auto;">
+    <p>By Luke Harden · November 20, 2026 · Updated December 27, 2026</p>
     <h2>How 70,000 emails led me to build a 30-day Gmail inbox</h2>
     <p>I started by cleaning up my Downloads folder. Once that looked better, I moved on to my desktop. Then I opened Gmail.</p>
     <p>I had about 70,000 emails. I wanted my inbox to feel usable again, so I started with the obvious stuff: promotions, marketing emails, and notifications I had no reason to keep looking at. I liked the idea of archiving them because I could still find them later. And honestly, part of me still wanted to be able to look up a good deal if I remembered seeing one.</p>
@@ -67,13 +69,47 @@ container.querySelector('.row-form').style.display = 'none';
 
     <h2>Why I used Google Apps Script</h2>
     <p>I could search Gmail for older messages and archive them in bulk. That would take care of the backlog in one sitting. I wanted the same cleanup to happen tomorrow, next week, and six months from now without having to remember to do it myself.</p>
+    <p>AI could do autonomous cleanup, but if I cancel a subscription, does my inbox just fill up again? I found a fix that only needs a Google account.</p>
     <p>So I set up a small Google Apps Script. On a daily schedule, it looks for messages in my inbox that are older than 30 days and aren’t starred. It archives those messages and adds a label so I can see what the script moved. The script and its schedule live in my Google account. Once I set them up, the daily cleanup runs without ChatGPT or an AI subscription.</p>
     <p>My first version also kept anything marked <strong>Important</strong>. That sounded reasonable until I looked at what was still hanging around. Gmail had decided some old Xfinity and VASA Fitness emails were important based on past activity. I understood why Gmail had flagged them, but I wouldn’t have chosen to keep them in my inbox.</p>
     <p>So I dropped that exception. Now I use the star for one simple thing: <strong>keep this in my inbox past 30 days.</strong></p>
 
+    <h2>Set it up on a computer</h2>
+    <p>The free one-page guide includes the exact script to copy and paste. I wrote it for someone who’s never opened Google Apps Script before. These are the same clicks from that guide and from the video.</p>
+    <ol>
+      <li>In Gmail, star anything you want to keep in your inbox past 30 days.</li>
+      <li>On a computer, go to <a href="https://script.google.com">script.google.com</a> and sign in to your Gmail account.</li>
+      <li>Click <strong>New project</strong>.</li>
+      <li>Under <strong>Services</strong>, click <strong>+</strong> and add <strong>Gmail API</strong>.</li>
+      <li>Open <code>Code.gs</code>, delete the sample code, and paste the code from the free guide.</li>
+      <li>Name the project <strong>inbox reset</strong> and save it.</li>
+      <li>Choose <strong>archive old inbox</strong> from the function dropdown and click <strong>Run</strong>.</li>
+      <li>The first time, click <strong>Review permissions</strong>, choose your Gmail account, review the access, and allow it. Then go back and click <strong>Run</strong> again.</li>
+      <li>Check the execution log for the number of messages archived.</li>
+    </ol>
+    <p>On the unverified-app screen, the guide says to click Advanced, check that the link says Inbox Reset, and continue only for the project you created with code you trust. Don’t paste a script from a random page. Use the code in the PDF you downloaded from this site.</p>
+
+    <h2>Make the cleanup run every day</h2>
+    <p>The first run clears the backlog. The schedule is what keeps the inbox from filling up again.</p>
+    <ol>
+      <li>In the Apps Script editor, open <strong>Triggers</strong> (the alarm-clock icon on the left) and click <strong>Add Trigger</strong>.</li>
+      <li>Choose <strong>archive old inbox</strong>.</li>
+      <li>Choose <strong>Time-driven</strong>, then <strong>Day timer</strong>.</li>
+      <li>Pick a time window and save.</li>
+    </ol>
+    <p>Google takes it from there. To stop the sweep later, remove that trigger.</p>
+
     <h2>What happens to the archived emails?</h2>
     <p>They’re still in Gmail. If I need an old receipt or remember something a person sent me, I search by sender, subject, or keyword like I always have. If I want to browse only archived mail, I type <code>in:archive</code> into Gmail’s search bar. I can also open the <strong>Archived Inbox Backlog</strong> label to see the messages the script moved.</p>
     <p>That’s what made the whole thing click for me. I could get years of email out of my daily view while keeping it available when I needed it. And when an email comes in that I know I’ll need next month, I just star it.</p>
-    <p>The free one-page guide includes the exact script to copy and paste, plus step-by-step instructions for setting it up, running it the first time, and scheduling the daily cleanup. I wrote it for someone who’s never opened Google Apps Script before.</p>
+
+    <h2>Short FAQ</h2>
+    <p><strong>Where do archived emails go?</strong> They leave the inbox and stay in Gmail. Search still finds them. You can also use <code>in:archive</code> or open the Archived Inbox Backlog label.</p>
+    <p><strong>Do I need an AI subscription?</strong> No. The script and the daily trigger live in your Google account. Once they’re set up, the cleanup runs without ChatGPT or an AI subscription.</p>
+    <p><strong>What does the star do?</strong> Star anything you want to keep in the inbox past 30 days. The script archives inbox mail that is older than 30 days and not starred.</p>
+    <p><strong>Why not keep Important mail too?</strong> I tried that first. Gmail had marked some old Xfinity and VASA Fitness emails important, and I wouldn’t have chosen to keep those in my inbox. The star is the exception I control.</p>
+    <p><strong>Where is the exact code?</strong> In the free one-page guide at the top of this page. That PDF has the script, the setup clicks, the first-run permissions, and the daily trigger.</p>
+
+    <p>If you want to do this with your own inbox, download the guide, star the mail you want to keep, and run the first cleanup on a computer. After that, the day timer is what keeps the last 30 days in view.</p>
   </article>
 </main>
