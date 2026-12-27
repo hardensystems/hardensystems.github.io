@@ -47,7 +47,9 @@ description: Amazon products, the Harden Systems storefront, and other recommend
   <h2>Looking for something else?</h2>
   <div class="rule"></div>
 </div>
-<a class="door" href="{{ '/lucas-harden/content/' | relative_url }}" style="display:block;max-width:400px">
-  <h3>Content</h3>
-  <span class="sub">DIY, recipes, fitness, finance</span>
-</a>
+<div class="doors">
+  <a class="door" href="{{ '/lucas-harden/content/' | relative_url }}">
+    <h3>Content</h3>
+    <span class="sub">DIY, recipes, fitness, finance</span>
+  </a>
+</div>
