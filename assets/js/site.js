@@ -192,19 +192,35 @@
         var title = escapeHtml(item.title);
         var category = escapeHtml(item.category);
         var url = escapeHtml(item.url);
+        var image = escapeHtml(item.image || "");
+        var photo = image
+          ? '<img src="' + image + '" alt="' + title + '" loading="lazy" referrerpolicy="no-referrer">'
+          : '<span class="product-fallback">' + title + "</span>";
         return (
-          '<a class="catalog-row" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored"' +
+          '<a class="product-card catalog-card" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored"' +
           ' data-track-product="' + title + '"' +
           ' data-track-section="catalog"' +
           ' data-track-url="' + url + '">' +
-          '<span class="catalog-row-main">' +
-          '<span class="catalog-row-title">' + title + "</span>" +
-          '<span class="catalog-row-meta"><span class="catalog-tag">' + category + "</span>" + badge + "</span>" +
+          '<div class="product-card-img' + (image ? "" : " is-fallback") + '">' + photo + "</div>" +
+          '<div class="product-card-body">' +
+          '<span class="product-card-title-row">' +
+          '<span class="product-card-title">' + title + "</span>" +
+          '<span class="product-card-arrow" aria-hidden="true">→</span>' +
           "</span>" +
-          '<span class="catalog-row-arrow" aria-hidden="true">→</span>' +
+          '<span class="catalog-row-meta"><span class="catalog-tag">' + category + "</span>" + badge + "</span>" +
+          "</div>" +
           "</a>"
         );
       }).join("");
+
+      Array.prototype.forEach.call(list.querySelectorAll("img"), function (img) {
+        img.addEventListener("error", function () {
+          var stage = img.parentNode;
+          if (!stage) return;
+          stage.classList.add("is-fallback");
+          stage.innerHTML = '<span class="product-fallback">' + (img.getAttribute("alt") || "Product") + "</span>";
+        });
+      });
 
       if (status) {
         if (!state.products.length) status.textContent = "Catalog unavailable.";

@@ -3,7 +3,7 @@
     <h2 id="{{ include.heading_id | default: 'catalog-heading' }}">Full catalog</h2>
     <a class="text-link" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="Amazon Storefront" data-track-section="catalog-heading" data-track-url="{{ site.data.storefront.link | escape }}">Amazon storefront</a>
   </div>
-  <p class="section-copy">Every kept product from the order history, sorted for click-worthy picks first. Search, filter, and open any item on Amazon.</p>
+  <p class="section-copy">Every kept product from the order history, with a product photo and sorted for click-worthy picks first. Search, filter, and open any item on Amazon.</p>
   {% include amazon-disclosure.html %}
 
   <div class="catalog-toolbar">
@@ -24,7 +24,7 @@
   </div>
 
   <p class="catalog-status" data-catalog-status>Loading the catalog…</p>
-  <div class="catalog-list" data-catalog-list></div>
+  <div class="product-grid catalog-grid" data-catalog-list></div>
   <div class="catalog-more-wrap">
     <button class="btn catalog-more" type="button" data-catalog-more hidden>Show more</button>
   </div>

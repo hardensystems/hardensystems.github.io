@@ -5,7 +5,7 @@ permalink: /lucas-harden/shop/
 description: Amazon products, the Harden Systems storefront, and other recommendations from Lucas Harden.
 ---
 <h1 class="page-title">Shop</h1>
-<p class="page-sub">Highlighted gear up top, then every kept Amazon buy — 1,522 products with live search.</p>
+<p class="page-sub">Highlighted gear up top, then every kept Amazon buy — 1,445 products with photos and live search.</p>
 {% include amazon-disclosure.html %}
 
 <div class="social-row">
