@@ -1,0 +1,42 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for page in site.pages -%}
+    {%- assign sitemap_url = page.url | default: "" -%}
+    {%- assign skip_page = false -%}
+    {%- if page.sitemap == false -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains ".xml" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains ".txt" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains ".json" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains ".css" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains ".js" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url contains "/assets/" -%}{% assign skip_page = true %}{% endif -%}
+    {%- if sitemap_url == "/404.html" or sitemap_url == "/404/" or sitemap_url == "/404" -%}{% assign skip_page = true %}{% endif -%}
+    {%- unless sitemap_url == "/" or sitemap_url contains ".html" -%}
+      {%- unless sitemap_url contains "/" -%}{% assign skip_page = true %}{% endunless -%}
+    {%- endunless -%}
+    {%- unless skip_page -%}
+  <url>
+    <loc>{{ sitemap_url | absolute_url }}</loc>
+    {%- if page.updated -%}
+    <lastmod>{{ page.updated | date_to_xmlschema }}</lastmod>
+    {%- elsif page.date -%}
+    <lastmod>{{ page.date | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for post in site.content -%}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    {%- if post.updated -%}
+    <lastmod>{{ post.updated | date_to_xmlschema }}</lastmod>
+    {%- elsif post.date -%}
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+  {%- endfor %}
+</urlset>

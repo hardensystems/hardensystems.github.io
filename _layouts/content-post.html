@@ -1,12 +1,57 @@
 ---
 layout: default
 ---
+{% assign article_author = page.author | default: "Luke Harden" %}
+{% assign article_updated = page.updated %}
+{% assign article_image = page.hero_image | default: page.image | default: page.thumbnail %}
+{% if article_image == nil and page.video_id and page.platform == "YouTube" %}
+  {% assign article_image = "https://img.youtube.com/vi/" | append: page.video_id | append: "/hqdefault.jpg" %}
+{% endif %}
+{% if article_image == nil %}{% assign article_image = "/assets/Amz.JPG" %}{% endif %}
+{% unless article_image contains "http" %}{% assign article_image_abs = article_image | absolute_url %}{% else %}{% assign article_image_abs = article_image %}{% endunless %}
+{% assign article_description = page.description | default: site.description %}
+{% if page.date %}{% assign published_iso = page.date | date_to_xmlschema %}{% else %}{% assign published_iso = site.time | date_to_xmlschema %}{% endif %}
+{% if article_updated %}{% assign modified_iso = article_updated | date_to_xmlschema %}{% else %}{% assign modified_iso = published_iso %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ article_description | jsonify }},
+  "image": [{{ article_image_abs | jsonify }}],
+  "datePublished": {{ published_iso | jsonify }},
+  "dateModified": {{ modified_iso | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ article_author | jsonify }},
+    "url": {{ "/about/" | absolute_url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harden Systems",
+    "url": {{ site.url | jsonify }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  }
+}
+</script>
 <article class="post">
   <p class="post-kicker">{% if page.tags %}{{ page.tags | join: " · " }}{% endif %}{% if page.platform %} · {{ page.platform }}{% endif %}</p>
   <h1 class="page-title">{{ page.title }}</h1>
-  <p class="post-meta">
-    {% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}
+  <p class="post-byline">
+    By {{ article_author }}
+    {% if page.date %} · {{ page.date | date: "%B %-d, %Y" }}{% endif %}
+    {% if article_updated %} · Updated {{ article_updated | date: "%B %-d, %Y" }}{% endif %}
   </p>
+  <p class="post-disclosure">This page may contain affiliate links. If you buy through them, Harden Systems may earn a commission at no extra cost to you. <a href="{{ '/disclosure/' | relative_url }}">Disclosure</a></p>
+
+  {% if page.hero_image %}
+  <figure class="post-hero">
+    <img src="{% if page.hero_image contains 'http' %}{{ page.hero_image }}{% else %}{{ page.hero_image | relative_url }}{% endif %}" alt="{{ page.title | escape }}">
+  </figure>
+  {% endif %}
 
   {% if page.video_id and page.platform == "YouTube" %}
   <div class="video-embed">
@@ -26,6 +71,24 @@ layout: default
     {{ content }}
   </div>
 
+  {% if page.products %}
+  <section class="affiliate-cta post-products" aria-labelledby="post-products-heading">
+    <h2 id="post-products-heading">Products from this guide</h2>
+    <ul class="affiliate-list">
+      {% for item in page.products %}
+      <li>
+        {% if item.link %}
+        <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="{{ item.title | default: item.name | escape }}" data-track-section="guide-products" data-track-url="{{ item.link | escape }}">{{ item.title | default: item.name | default: item.link }}</a>
+        {% else %}
+        {{ item.title | default: item.name | default: item }}
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% include amazon-disclosure.html %}
+  </section>
+  {% endif %}
+
   {% if page.affiliate_links %}
   <div class="affiliate-cta">
     <p>{{ page.affiliate_text | default: "Parts and tools from this guide:" }}</p>
@@ -43,4 +106,65 @@ layout: default
     {% include amazon-disclosure.html %}
   </div>
   {% endif %}
+
+  <section class="related-guides" aria-labelledby="related-guides-heading">
+    <h2 id="related-guides-heading">Related guides</h2>
+    <div class="latest-list">
+      {% assign related_shown = 0 %}
+      {% if page.related %}
+        {% for related_ref in page.related %}
+          {% if related_shown < 3 %}
+            {% assign related_match = nil %}
+            {% for item in site.content %}
+              {% if item.slug == related_ref or item.url == related_ref %}
+                {% assign related_match = item %}
+              {% endif %}
+            {% endfor %}
+            {% if related_match %}
+              {% assign related_thumb = related_match.thumbnail %}
+              {% if related_match.video_id and related_match.platform == "YouTube" %}{% assign related_thumb = "https://img.youtube.com/vi/" | append: related_match.video_id | append: "/hqdefault.jpg" %}{% endif %}
+              <a class="latest-item" href="{{ related_match.url | relative_url }}">
+                {% if related_thumb %}<img class="latest-thumb" src="{% unless related_thumb contains 'http' %}{{ related_thumb | relative_url }}{% else %}{{ related_thumb }}{% endunless %}" alt="">{% endif %}
+                <div class="latest-text">
+                  <span class="title">{{ related_match.title }}</span>
+                  <span class="tag">{% if related_match.tags %}{{ related_match.tags | first }}{% endif %}</span>
+                </div>
+              </a>
+              {% assign related_shown = related_shown | plus: 1 %}
+            {% elsif related_ref contains "/" %}
+              <a class="latest-item" href="{% if related_ref contains 'http' %}{{ related_ref }}{% else %}{{ related_ref | relative_url }}{% endif %}">
+                <div class="latest-text">
+                  <span class="title">{{ related_ref }}</span>
+                </div>
+              </a>
+              {% assign related_shown = related_shown | plus: 1 %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% assign related_items = site.content | sort: "date" | reverse %}
+        {% for item in related_items %}
+          {% if item.url != page.url and related_shown < 3 %}
+            {% assign related_thumb = item.thumbnail %}
+            {% if item.video_id and item.platform == "YouTube" %}{% assign related_thumb = "https://img.youtube.com/vi/" | append: item.video_id | append: "/hqdefault.jpg" %}{% endif %}
+            <a class="latest-item" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              {% if related_thumb %}<img class="latest-thumb" src="{% unless related_thumb contains 'http' %}{{ related_thumb | relative_url }}{% else %}{{ related_thumb }}{% endunless %}" alt="">{% endif %}
+              <div class="latest-text">
+                <span class="title">{{ item.title }}</span>
+                <span class="tag">{% if item.tags %}{{ item.tags | first }}{% endif %}{% if item.platform %} · {{ item.platform }}{% endif %}</span>
+              </div>
+            </a>
+            {% assign related_shown = related_shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </section>
+
+  <aside class="author-box">
+    <p class="author-kicker">About the author</p>
+    <p class="author-name">{{ article_author }}</p>
+    <p class="author-bio">Luke Harden writes about intentional living and personal growth. My gift is administration. I build systems, unlock value, and share solutions.</p>
+    <p class="author-links"><a class="text-link" href="{{ '/about/' | relative_url }}">About Harden Systems</a></p>
+  </aside>
 </article>

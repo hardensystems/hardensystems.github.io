@@ -1,0 +1,49 @@
+---
+title: Terms of Use
+layout: trust
+permalink: /terms/
+eyebrow: Terms
+heading: Terms of Use
+updated_label: December 27, 2026
+description: Terms of Use for hardensystems.com. Informational content only, with notes on advice, intellectual property, third-party links, and liability.
+---
+
+These Terms of Use govern your use of **hardensystems.com**. By using the site, you agree to these terms. If you do not agree, please do not use the site.
+
+## Informational content
+
+Harden Systems publishes product notes, guides, and personal write-ups. The content is for general information. It describes what Luke Harden tried, used, or learned. It is not a promise that the same result will happen for you.
+
+## No professional, financial, or medical advice
+
+Nothing on this site is professional, financial, tax, legal, fitness, or medical advice. Product mentions, money notes, training notes, and household fixes are personal experience. Talk to a qualified professional before you make decisions that affect your health, money, or safety. Use tools, chemicals, electrical work, and repairs at your own risk.
+
+## Intellectual property
+
+The Harden Systems name, original writing, original photos, and site design belong to Luke Harden / Harden Systems unless a page says otherwise. You may link to public pages and quote short passages with credit. You may not copy substantial portions of the site, republish guides as your own, or use the brand in a way that suggests endorsement without permission.
+
+Product names, logos, and trademarks belong to their owners. Amazon, and the Amazon logo, are trademarks of Amazon.com, Inc. or its affiliates.
+
+## Third-party links and products
+
+The site links to third-party websites and products, including Amazon, Gumroad, Mint Mobile, Vasa Fitness, YouTube, TikTok, and others. We do not control those sites. Their terms and privacy policies apply when you leave hardensystems.com. A link is not a guarantee of price, availability, or fitness for a particular purpose. Check the retailer’s current listing before you buy.
+
+Some links are affiliate or referral links. See the [Disclosure]({{ '/disclosure/' | relative_url }}) page.
+
+## Acceptable use
+
+Use the site lawfully. Do not attempt to disrupt the site, scrape it in a way that harms performance, or misuse contact channels.
+
+## Limitation of liability
+
+The site is provided “as is.” To the fullest extent allowed by law, Luke Harden and Harden Systems are not liable for damages arising from your use of the site, reliance on its content, products you buy through outbound links, or third-party services. Some jurisdictions do not allow certain limitations, so some of this limitation may not apply to you.
+
+## Changes
+
+We may update these terms. The date at the top of this page is the latest revision. Continued use of the site after a change means you accept the updated terms.
+
+## Contact
+
+Questions about these terms: [jmtluke@gmail.com](mailto:jmtluke@gmail.com).
+
+Related pages: [Privacy Policy]({{ '/privacy/' | relative_url }}) · [Disclosure]({{ '/disclosure/' | relative_url }}) · [Contact]({{ '/contact/' | relative_url }})
