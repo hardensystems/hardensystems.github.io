@@ -5,7 +5,7 @@ permalink: /lucas-harden/shop/
 description: Amazon products, the Harden Systems storefront, and other recommendations from Lucas Harden.
 ---
 <h1 class="page-title">Shop</h1>
-<p class="page-sub">Highlighted gear up top, then every kept Amazon buy — 1,445 products with photos and live search.</p>
+<p class="page-sub">Highlighted gear up top, then the full catalog of 1,445 products with photos and live search.</p>
 {% include amazon-disclosure.html %}
 
 <div class="social-row">
@@ -47,7 +47,9 @@ description: Amazon products, the Harden Systems storefront, and other recommend
   <h2>Looking for something else?</h2>
   <div class="rule"></div>
 </div>
-<a class="door" href="{{ '/lucas-harden/content/' | relative_url }}" style="display:block;max-width:400px">
-  <h3>Guides</h3>
-  <span class="sub">DIY, recipes, fitness, finance</span>
-</a>
+<div class="doors">
+  <a class="door" href="{{ '/lucas-harden/content/' | relative_url }}">
+    <h3>Content</h3>
+    <span class="sub">DIY, recipes, fitness, finance</span>
+  </a>
+</div>

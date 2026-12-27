@@ -1,7 +1,7 @@
 ---
 title: Lucas Harden
 layout: default
-description: Lucas Harden of Harden Systems. Shop the Amazon products from the videos, then browse guides, fitness, and systems.
+description: Lucas Harden of Harden Systems. Shop the Amazon products from the videos, then browse content, fitness, and systems.
 ---
 <div class="shop-header">
   <p class="eyebrow">Lucas Harden</p>
@@ -39,9 +39,9 @@ description: Lucas Harden of Harden Systems. Shop the Amazon products from the v
   {% include secondary-offers.html %}
 </section>
 
-<section class="hub-section" aria-labelledby="lucas-guides-heading">
+<section class="hub-section" aria-labelledby="lucas-content-heading">
   <div class="section-head">
-    <h2 id="lucas-guides-heading">Latest guides</h2>
+    <h2 id="lucas-content-heading">Latest content</h2>
     <a class="text-link" href="{{ '/lucas-harden/content/' | relative_url }}">All topics</a>
   </div>
   {% include latest-guides.html limit=6 %}

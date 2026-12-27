@@ -4,4 +4,5 @@ link: "https://www.mintmobile.com/plans/?utm_medium=referral&utm_source=account-
 logo: "/assets/mint.webp"
 category: "Everyday Savings"
 description: "Affordable wireless plans"
+order: 3
 ---

@@ -12,9 +12,9 @@
   </a>
   {% endfor %}
   {% if items.size == 0 %}
-  <p class="empty-note">New guides are on the way.</p>
+  <p class="empty-note">New content is on the way.</p>
   {% endif %}
 </div>
 {% if items.size > include.limit %}
-<p class="section-more"><a class="text-link" href="{{ '/archive/' | relative_url }}">View all guides</a></p>
+<p class="section-more"><a class="text-link" href="{{ '/archive/' | relative_url }}">View all content</a></p>
 {% endif %}
