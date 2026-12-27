@@ -2,10 +2,10 @@
 title: Content
 layout: default
 permalink: /lucas-harden/content/
-description: "Harden Systems guides filed by topic: DIY, recipes, fitness, finance, reviews, and tech tips."
+description: "Harden Systems content filed by topic: DIY, recipes, fitness, finance, reviews, and tech tips."
 ---
 <h1 class="page-title">Content</h1>
-<p class="page-sub">Everything filed by topic. New pieces get tagged and added here as they're made.</p>
+<p class="page-sub">Everything filed by topic.</p>
 
 <div class="doors">
   <a class="door" href="{{ '/lucas-harden/content/topics/diy/' | relative_url }}">
@@ -48,6 +48,6 @@ description: "Harden Systems guides filed by topic: DIY, recipes, fitness, finan
   </a>
   {% endfor %}
   {% if items.size == 0 %}
-  <p class="empty-note">Nothing published yet — first pieces are on the way.</p>
+  <p class="empty-note">New content is on the way.</p>
   {% endif %}
 </div>

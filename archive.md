@@ -2,7 +2,7 @@
 title: All Content
 layout: default
 permalink: /archive/
-description: Every Harden Systems guide, newest first.
+description: Every Harden Systems article, newest first.
 ---
 <h1 class="page-title">All Content</h1>
 <p class="page-sub">Everything, newest first.</p>

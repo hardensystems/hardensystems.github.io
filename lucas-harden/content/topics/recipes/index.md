@@ -20,6 +20,6 @@ permalink: /lucas-harden/content/topics/recipes/
   </a>
   {% endfor %}
   {% if items.size == 0 %}
-  <p class="empty-note">Nothing filed here yet — more is on the way.</p>
+  <p class="empty-note">More coming soon.</p>
   {% endif %}
 </div>
