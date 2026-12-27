@@ -1,6 +1,9 @@
 (function () {
   document.documentElement.classList.add("js");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PAGE_SIZE = 24;
+  var catalogCache = null;
+  var catalogPromise = null;
 
   function slug(value) {
     return String(value || "")
@@ -38,6 +41,29 @@
     trackOutbound(link);
   });
 
+  function loadCatalog(url) {
+    if (catalogCache) return Promise.resolve(catalogCache);
+    if (catalogPromise) return catalogPromise;
+    catalogPromise = fetch(url, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("catalog " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        catalogCache = data;
+        return data;
+      });
+    return catalogPromise;
+  }
+
+  function tokensMatch(haystack, query) {
+    if (!query) return true;
+    var hay = String(haystack || "").toLowerCase();
+    return query.split(/\s+/).every(function (token) {
+      return hay.indexOf(token) !== -1;
+    });
+  }
+
   function setupSearch(root) {
     var input = root.querySelector("[data-product-search-input]");
     var clearBtn = root.querySelector("[data-product-search-clear]");
@@ -48,14 +74,6 @@
     var partsHead = root.querySelector("[data-product-group-head='parts']");
     if (!input) return;
 
-    function matches(card, query) {
-      if (!query) return true;
-      var haystack = (card.getAttribute("data-search") || "").toLowerCase();
-      return query.split(/\s+/).every(function (token) {
-        return haystack.indexOf(token) !== -1;
-      });
-    }
-
     function apply() {
       var query = input.value.trim().toLowerCase();
       var visible = 0;
@@ -63,7 +81,7 @@
       var partsVisible = 0;
 
       cards.forEach(function (card) {
-        var show = matches(card, query);
+        var show = tokensMatch(card.getAttribute("data-search") || "", query);
         card.hidden = !show;
         if (show) {
           visible += 1;
@@ -75,8 +93,10 @@
       if (featuredGrid) featuredGrid.hidden = featuredVisible === 0;
       if (partsGrid) partsGrid.hidden = partsVisible === 0;
       if (partsHead) partsHead.hidden = partsVisible === 0;
-      if (empty) empty.hidden = visible !== 0;
+      if (empty) empty.hidden = visible !== 0 || Boolean(query && document.querySelector("[data-catalog-browser]"));
       if (clearBtn) clearBtn.hidden = query.length === 0;
+
+      document.dispatchEvent(new CustomEvent("hs:search", { detail: { query: query } }));
     }
 
     input.addEventListener("input", apply);
@@ -90,7 +110,188 @@
     apply();
   }
 
+  function escapeHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function productHaystack(item) {
+    return [item.title, item.full_title, item.category, item.source_category, item.asin].join(" ");
+  }
+
+  function sortItems(items, mode) {
+    var copy = items.slice();
+    if (mode === "rebought") {
+      copy.sort(function (a, b) {
+        return (b.times_ordered - a.times_ordered) || (b.score - a.score) || a.title.localeCompare(b.title);
+      });
+    } else if (mode === "newest") {
+      copy.sort(function (a, b) {
+        return String(b.ordered || "").localeCompare(String(a.ordered || "")) || (b.score - a.score);
+      });
+    } else {
+      copy.sort(function (a, b) {
+        return (b.score - a.score) || (b.times_ordered - a.times_ordered) || a.title.localeCompare(b.title);
+      });
+    }
+    return copy;
+  }
+
+  function setupCatalog(root) {
+    var url = root.getAttribute("data-catalog-url");
+    var list = root.querySelector("[data-catalog-list]");
+    var status = root.querySelector("[data-catalog-status]");
+    var moreBtn = root.querySelector("[data-catalog-more]");
+    var pillsWrap = root.querySelector("[data-catalog-pills]");
+    var sortSelect = root.querySelector("[data-catalog-sort]");
+    var repeatBtn = root.querySelector("[data-catalog-repeat]");
+    if (!url || !list) return;
+
+    var state = {
+      products: [],
+      categories: [],
+      query: "",
+      category: "",
+      sort: "top",
+      repeatOnly: false,
+      shown: PAGE_SIZE
+    };
+
+    function currentQuery() {
+      var input = document.querySelector("[data-product-search-input]");
+      return input ? input.value.trim().toLowerCase() : state.query;
+    }
+
+    function filtered() {
+      var query = currentQuery();
+      return state.products.filter(function (item) {
+        if (state.category && item.category !== state.category) return false;
+        if (state.repeatOnly && !item.repeat_buy) return false;
+        return tokensMatch(productHaystack(item), query);
+      });
+    }
+
+    function renderPills() {
+      if (!pillsWrap) return;
+      var html = '<button class="catalog-pill' + (!state.category ? " is-active" : "") + '" type="button" data-catalog-category="">All</button>';
+      state.categories.forEach(function (cat) {
+        var active = state.category === cat.name ? " is-active" : "";
+        html += '<button class="catalog-pill' + active + '" type="button" data-catalog-category="' + escapeHtml(cat.name) + '">' + escapeHtml(cat.name) + "</button>";
+      });
+      pillsWrap.innerHTML = html;
+    }
+
+    function render() {
+      var items = sortItems(filtered(), state.sort);
+      var slice = items.slice(0, state.shown);
+      list.innerHTML = slice.map(function (item) {
+        var badge = item.repeat_buy ? '<span class="catalog-badge">Repeat Buy</span>' : "";
+        var title = escapeHtml(item.title);
+        var category = escapeHtml(item.category);
+        var url = escapeHtml(item.url);
+        return (
+          '<a class="catalog-row" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored"' +
+          ' data-track-product="' + title + '"' +
+          ' data-track-section="catalog"' +
+          ' data-track-url="' + url + '">' +
+          '<span class="catalog-row-main">' +
+          '<span class="catalog-row-title">' + title + "</span>" +
+          '<span class="catalog-row-meta"><span class="catalog-tag">' + category + "</span>" + badge + "</span>" +
+          "</span>" +
+          '<span class="catalog-row-arrow" aria-hidden="true">→</span>' +
+          "</a>"
+        );
+      }).join("");
+
+      if (status) {
+        if (!state.products.length) status.textContent = "Catalog unavailable.";
+        else if (!items.length) status.textContent = "No catalog matches. Try another search or category.";
+        else status.textContent = "Showing " + slice.length + " of " + items.length + " products";
+      }
+      if (moreBtn) moreBtn.hidden = slice.length >= items.length;
+    }
+
+    function setCategory(name) {
+      state.category = name || "";
+      state.shown = PAGE_SIZE;
+      renderPills();
+      render();
+    }
+
+    if (pillsWrap) {
+      pillsWrap.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-catalog-category]");
+        if (!btn) return;
+        setCategory(btn.getAttribute("data-catalog-category") || "");
+      });
+    }
+    if (sortSelect) {
+      sortSelect.addEventListener("change", function () {
+        state.sort = sortSelect.value || "top";
+        state.shown = PAGE_SIZE;
+        render();
+      });
+    }
+    if (repeatBtn) {
+      repeatBtn.addEventListener("click", function () {
+        state.repeatOnly = !state.repeatOnly;
+        repeatBtn.classList.toggle("is-active", state.repeatOnly);
+        repeatBtn.setAttribute("aria-pressed", state.repeatOnly ? "true" : "false");
+        state.shown = PAGE_SIZE;
+        render();
+      });
+    }
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        state.shown += PAGE_SIZE;
+        render();
+      });
+    }
+
+    document.addEventListener("hs:search", function () {
+      state.shown = PAGE_SIZE;
+      render();
+    });
+
+    document.addEventListener("click", function (event) {
+      var door = event.target.closest("[data-category-door]");
+      if (!door) return;
+      if (!document.body.contains(root)) return;
+      event.preventDefault();
+      var name = door.getAttribute("data-category-door") || "";
+      setCategory(name);
+      root.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+
+    loadCatalog(url).then(function (data) {
+      state.products = data.products || [];
+      state.categories = data.categories || [];
+      var params = new URLSearchParams(window.location.search);
+      var wanted = params.get("category");
+      if (wanted) {
+        var match = state.categories.filter(function (cat) { return cat.slug === wanted; })[0];
+        if (match) state.category = match.name;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-category-count]"), function (el) {
+        var name = el.getAttribute("data-category-count");
+        var cat = state.categories.filter(function (c) { return c.name === name; })[0];
+        if (cat) el.textContent = cat.count + " items";
+      });
+      renderPills();
+      render();
+      if (window.location.hash === "#catalog") {
+        root.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    }).catch(function () {
+      if (status) status.textContent = "Could not load the catalog. Open the Amazon storefront instead.";
+    });
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-product-browser]"), setupSearch);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-catalog-browser]"), setupCatalog);
 
   var revealItems = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {

@@ -5,7 +5,7 @@ permalink: /lucas-harden/shop/
 description: Amazon products, the Harden Systems storefront, and other recommendations from Lucas Harden.
 ---
 <h1 class="page-title">Shop</h1>
-<p class="page-sub">Everything I use, build, and recommend. Product cards open Amazon.</p>
+<p class="page-sub">Highlighted gear up top, then every kept Amazon buy — 1,522 products with live search.</p>
 {% include amazon-disclosure.html %}
 
 <div class="social-row">
@@ -19,10 +19,13 @@ description: Amazon products, the Harden Systems storefront, and other recommend
 </div>
 
 <div class="section-head">
-  <h2>Amazon products</h2>
+  <h2>Highlighted products</h2>
   <a class="text-link" href="{{ site.data.storefront.link }}" target="_blank" rel="noopener noreferrer sponsored" data-track-product="Amazon Storefront" data-track-section="shop-heading" data-track-url="{{ site.data.storefront.link | escape }}">Full storefront</a>
 </div>
-{% include product-grid.html %}
+{% include product-grid.html search_id="shop" %}
+
+{% include category-doors.html heading_id="shop-categories-heading" %}
+{% include catalog-browser.html heading_id="shop-catalog-heading" %}
 
 <div class="section-head" style="margin-top:36px">
   <h2>Other recommendations</h2>

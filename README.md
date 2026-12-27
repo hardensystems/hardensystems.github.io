@@ -2,23 +2,29 @@
 
 GitHub Pages site for Harden Systems. The homepage is a mobile-first Amazon product hub. Guides live in `_content/`. Amber Harden’s pages stay under `/amber-harden/`.
 
-## Add a new Amazon product
+## Highlighted products
+
+Homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read `_data/products.yml`.
 
 1. If you have a product photo, drop it in `assets/products/`.
 2. Open `_data/products.yml`.
 3. Copy an existing block and fill in:
    - `title` — short name for the card
    - `subtitle` — one line of context
-   - `link` — the exact affiliate URL (`amzn.to`, `a.co`, or `amazon.com`)
-   - `image` — `/assets/products/your-file.jpg` (leave blank for a text card)
+   - `link` — keep existing `amzn.to` / `a.co` URLs as issued. New items use `https://www.amazon.com/dp/<ASIN>?tag=lucaszh-20`
+   - `image` — `/assets/products/your-file.jpg`
    - `image_fit` — `contain` for product shots, `cover` for photos
-   - `group` — `featured` for the top grid, `parts` for RO System & DIY Parts
+   - `group` — `featured` for the high-click highlighted grid (keep a multiple of 4), `parts` for RO System & DIY Parts
    - `keywords` — extra search terms for the live product search
    - `guide` — optional related write-up path
    - `order` — lower numbers show first
-4. Commit. The homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read this file.
+4. Commit. The three shop surfaces all update from that one file.
 
 The Amazon Storefront URL lives in `_data/storefront.yml`.
+
+## Full catalog
+
+The 1,522-item catalog lives in `assets/data/catalog.json`. The shop pages load it in the browser for live search, category pills, Repeat Buys, Top Picks / Most Re-bought / Newest sorting, and Show more. Every catalog URL includes `tag=lucaszh-20`.
 
 ## Turn on per-product click analytics
 
