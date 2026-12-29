@@ -992,12 +992,12 @@ input.form-control,
 .mes-mark{
   display:flex;
   justify-content:center;
-  padding:8px 20px 40px;
+  padding:4px 20px 28px;
 }
 .mes-mark img{
-  width:min(280px,72vw);
-  border-radius:28px;
-  background:#1B2430;
+  width:220px;
+  height:auto;
+  background:transparent;
 }
 .mes-band{
   padding:48px 20px;
@@ -1193,8 +1193,8 @@ input.form-control,
   .mes-hero h1{font-size:76px}
   .mes-tagline{font-size:20px;max-width:34ch}
   .mes-buy{width:auto;min-width:240px}
-  .mes-mark{padding-bottom:56px}
-  .mes-mark img{width:320px;border-radius:32px}
+  .mes-mark{padding:8px 24px 36px}
+  .mes-mark img{width:240px}
   .mes-band{padding:72px 24px}
   .mes-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .mes-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
