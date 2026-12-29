@@ -317,6 +317,62 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-product-browser]"), setupSearch);
   Array.prototype.forEach.call(document.querySelectorAll("[data-catalog-browser]"), setupCatalog);
 
+  function setupContentFilters() {
+    var root = document.querySelector("[data-content-filters]");
+    var list = document.querySelector("[data-content-list]");
+    if (!root || !list) return;
+    var buttons = Array.prototype.slice.call(root.querySelectorAll("[data-content-filter]"));
+    var items = Array.prototype.slice.call(list.querySelectorAll("[data-content-kind]"));
+
+    function filterFromHash() {
+      var hash = (window.location.hash || "").replace("#", "").toLowerCase();
+      if (hash === "videos" || hash === "video") return "videos";
+      if (hash === "articles" || hash === "article") return "articles";
+      return "all";
+    }
+
+    function apply(filter, updateHash) {
+      buttons.forEach(function (button) {
+        var on = button.getAttribute("data-content-filter") === filter;
+        button.classList.toggle("is-active", on);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      items.forEach(function (item) {
+        var kind = item.getAttribute("data-content-kind");
+        var show = filter === "all" || (filter === "videos" && kind === "video") || (filter === "articles" && kind === "article");
+        item.hidden = !show;
+      });
+      if (updateHash) {
+        var next = filter === "all" ? "#all" : "#" + filter;
+        if (window.location.hash !== next) history.replaceState(null, "", next);
+      }
+    }
+
+    root.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-content-filter]");
+      if (!button) return;
+      apply(button.getAttribute("data-content-filter"), true);
+    });
+    root.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+      var index = buttons.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      var next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+      if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = buttons.length - 1;
+      buttons[next].focus();
+    });
+    window.addEventListener("hashchange", function () {
+      apply(filterFromHash(), false);
+    });
+    apply(filterFromHash(), false);
+  }
+
+  setupContentFilters();
+
   var revealItems = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     Array.prototype.forEach.call(revealItems, function (el) {

@@ -55,6 +55,7 @@ video_id: "XXXXXXXXXXX"
 
 No auto-thumbnail available — screenshot the post, upload it to /assets/,
 and reference it with a `thumbnail:` field instead of `video_id`.
+YouTube posts keep the YouTube image. Any other post without a `thumbnail` gets a generated cover. To use a real photo instead, set `thumbnail` to a 1280×720 image.
 
 ## Adding a product to the homepage grid
 
