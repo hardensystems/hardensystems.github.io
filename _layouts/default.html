@@ -26,8 +26,10 @@
 <meta name="twitter:description" content="{{ seo_description }}">
 <meta name="twitter:image" content="{{ seo_image }}">
 <meta name="google-adsense-account" content="ca-pub-1425910445267103">
+{% unless page.ads == false %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1425910445267103"
      crossorigin="anonymous"></script>
+{% endunless %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,7 +63,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="{% if page.full_width %}page-full{% else %}wrap{% endif %}">
   {{ content }}
 </main>
 <footer>

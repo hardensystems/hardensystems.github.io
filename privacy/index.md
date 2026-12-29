@@ -4,7 +4,7 @@ layout: trust
 permalink: /privacy/
 eyebrow: Privacy
 heading: Privacy Policy
-updated_label: December 27, 2026
+updated_label: December 29, 2026
 description: Privacy Policy for hardensystems.com covering analytics, newsletter signups, cookies, Google AdSense, and affiliate links.
 ---
 
@@ -59,7 +59,7 @@ We use the information above to operate the site, answer messages, send newslett
 
 ## Third-party services
 
-The site relies on services that have their own privacy practices, including Cloudflare, MailerLite, Amazon, Gumroad, YouTube, TikTok, and — when enabled — Google AdSense or optional analytics providers. Their policies govern data they collect on their own platforms.
+The site relies on services that have their own privacy practices, including Cloudflare, MailerLite, Amazon, Polar, YouTube, TikTok, and — when enabled — Google AdSense or optional analytics providers. Their policies govern data they collect on their own platforms.
 
 ## Children
 

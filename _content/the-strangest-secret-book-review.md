@@ -51,7 +51,7 @@ On the other side, you write your goal. For mine, I wrote: **"By August 4th, I w
 
 The MES Method is a fitness program I came up with. Thirty days earlier, I didn't have a link-in-bio hub page. I saw a content creator and thought it was really cool how she had all of these affiliate links in one place. Anyone who visited could use those links, and she could earn a commission. I wanted that. So I set it as my goal.
 
-The setup walkthrough for the spreadsheet itself is here: [How to Set Up the MES Method in Google Sheets](/lucas-harden/content/mes-method-google-sheets-setup/).
+The setup walkthrough for the spreadsheet itself is here: [How to Set Up the MES Method in Google Sheets](/lucas-harden/content/mes-method-google-sheets-setup/). The MES Method is now a web app for phone and computer: $19 once for a full year of programming. [See The MES Method](/mes/).
 
 ## What happened by August 4
 
