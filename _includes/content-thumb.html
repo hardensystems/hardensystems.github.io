@@ -31,10 +31,11 @@
     {% assign cover_label = "READ" %}
   {% endif %}
 {% endif %}
-{% assign cover_label = cover_label | upcase | escape %}
+{% assign cover_label = cover_label | upcase %}
 {% assign cover_words = cover_label | split: " " %}
 {% assign cover_variant = thumb_item.slug | size | modulo: 3 %}
 {% if thumb_item.slug == "fit-lifting-cardio-and-yoga-into-one-hour-a-day" %}{% assign cover_variant = 0 %}{% endif %}
+{% assign cover_safe = cover_label | escape %}
 <span class="latest-thumb latest-cover" aria-hidden="true">
   <svg viewBox="0 0 320 180" role="presentation" focusable="false">
     <rect width="320" height="180" fill="#272A2F"/>
@@ -67,11 +68,115 @@
     {% if cover_tag == "tech-tips" or thumb_item.url == "/gmail/" %}{% assign cover_x = 44 %}{% endif %}
     {% if cover_label == "1 HOUR" %}
     <text x="{{ cover_x }}" y="96" font-family="Montserrat, Arial, sans-serif" font-size="62" font-weight="800" fill="#FAFBFC">1 HOUR</text>
-    {% elsif cover_words.size > 1 %}
-    <text x="{{ cover_x }}" y="78" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">{{ cover_words[0] }}</text>
-    <text x="{{ cover_x }}" y="130" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">{{ cover_words[1] }}</text>
+    {% elsif cover_label == "INBOX RESET" %}
+    <text x="{{ cover_x }}" y="78" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">INBOX</text>
+    <text x="{{ cover_x }}" y="130" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">RESET</text>
+    {% elsif cover_label == "INVEST EARLY" %}
+    <text x="{{ cover_x }}" y="78" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">INVEST</text>
+    <text x="{{ cover_x }}" y="130" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">EARLY</text>
     {% else %}
-    <text x="{{ cover_x }}" y="112" font-family="Montserrat, Arial, sans-serif" font-size="64" font-weight="800" fill="#FAFBFC">{{ cover_label }}</text>
+    {% assign cover_right = 300 %}
+    {% if cover_tag == "finance" %}{% assign cover_right = 252 %}{% endif %}
+    {% unless cover_tag == "fitness" or cover_tag == "finance" or cover_tag == "tech-tips" %}{% assign cover_right = 276 %}{% endunless %}
+    {% assign cover_avail = cover_right | minus: cover_x %}
+    {% assign cover_units = 0 %}
+    {% assign cover_chars = cover_label | split: "" %}
+    {% for ch in cover_chars %}
+      {% assign cw = 80 %}
+      {% case ch %}
+        {% when "A" %}{% assign cw = 79 %}
+        {% when "B" %}{% assign cw = 77 %}
+        {% when "C" %}{% assign cw = 73 %}
+        {% when "D" %}{% assign cw = 83 %}
+        {% when "E" %}{% assign cw = 67 %}
+        {% when "F" %}{% assign cw = 64 %}
+        {% when "G" %}{% assign cw = 77 %}
+        {% when "H" %}{% assign cw = 81 %}
+        {% when "I" %}{% assign cw = 34 %}
+        {% when "J" %}{% assign cw = 56 %}
+        {% when "K" %}{% assign cw = 75 %}
+        {% when "L" %}{% assign cw = 61 %}
+        {% when "M" %}{% assign cw = 95 %}
+        {% when "N" %}{% assign cw = 81 %}
+        {% when "O" %}{% assign cw = 85 %}
+        {% when "P" %}{% assign cw = 74 %}
+        {% when "Q" %}{% assign cw = 85 %}
+        {% when "R" %}{% assign cw = 74 %}
+        {% when "S" %}{% assign cw = 65 %}
+        {% when "T" %}{% assign cw = 64 %}
+        {% when "U" %}{% assign cw = 79 %}
+        {% when "V" %}{% assign cw = 77 %}
+        {% when "W" %}{% assign cw = 118 %}
+        {% when "X" %}{% assign cw = 74 %}
+        {% when "Y" %}{% assign cw = 69 %}
+        {% when "Z" %}{% assign cw = 68 %}
+        {% when "0" %}{% assign cw = 69 %}
+        {% when "1" %}{% assign cw = 41 %}
+        {% when "2" %}{% assign cw = 60 %}
+        {% when "3" %}{% assign cw = 60 %}
+        {% when "4" %}{% assign cw = 70 %}
+        {% when "5" %}{% assign cw = 61 %}
+        {% when "6" %}{% assign cw = 65 %}
+        {% when "7" %}{% assign cw = 63 %}
+        {% when "8" %}{% assign cw = 67 %}
+        {% when "9" %}{% assign cw = 65 %}
+        {% when " " %}{% assign cw = 26 %}
+      {% endcase %}
+      {% assign cover_units = cover_units | plus: cw %}
+    {% endfor %}
+    {% assign cover_size = cover_avail | times: 100 | divided_by: cover_units %}
+    {% if cover_size > 64 %}{% assign cover_size = 64 %}{% endif %}
+    {% assign cover_line1 = cover_safe %}
+    {% assign cover_line2 = "" %}
+    {% if cover_size < 40 and cover_words.size > 1 %}
+      {% assign cover_line1 = cover_words[0] | escape %}
+      {% assign cover_line2 = "" %}
+      {% for word in cover_words offset: 1 %}
+        {% if cover_line2 == "" %}
+          {% assign cover_line2 = word %}
+        {% else %}
+          {% assign cover_line2 = cover_line2 | append: " " | append: word %}
+        {% endif %}
+      {% endfor %}
+      {% assign cover_line2 = cover_line2 | escape %}
+      {% assign line_units = 0 %}
+      {% assign line_chars = cover_words[0] | split: "" %}
+      {% for ch in line_chars %}
+        {% assign cw = 80 %}
+        {% case ch %}
+          {% when "A" %}{% assign cw = 79 %}{% when "B" %}{% assign cw = 77 %}{% when "C" %}{% assign cw = 73 %}{% when "D" %}{% assign cw = 83 %}{% when "E" %}{% assign cw = 67 %}{% when "F" %}{% assign cw = 64 %}{% when "G" %}{% assign cw = 77 %}{% when "H" %}{% assign cw = 81 %}{% when "I" %}{% assign cw = 34 %}{% when "J" %}{% assign cw = 56 %}{% when "K" %}{% assign cw = 75 %}{% when "L" %}{% assign cw = 61 %}{% when "M" %}{% assign cw = 95 %}{% when "N" %}{% assign cw = 81 %}{% when "O" %}{% assign cw = 85 %}{% when "P" %}{% assign cw = 74 %}{% when "Q" %}{% assign cw = 85 %}{% when "R" %}{% assign cw = 74 %}{% when "S" %}{% assign cw = 65 %}{% when "T" %}{% assign cw = 64 %}{% when "U" %}{% assign cw = 79 %}{% when "V" %}{% assign cw = 77 %}{% when "W" %}{% assign cw = 118 %}{% when "X" %}{% assign cw = 74 %}{% when "Y" %}{% assign cw = 69 %}{% when "Z" %}{% assign cw = 68 %}{% when "0" %}{% assign cw = 69 %}{% when "1" %}{% assign cw = 41 %}{% when "2" %}{% assign cw = 60 %}{% when "3" %}{% assign cw = 60 %}{% when "4" %}{% assign cw = 70 %}{% when "5" %}{% assign cw = 61 %}{% when "6" %}{% assign cw = 65 %}{% when "7" %}{% assign cw = 63 %}{% when "8" %}{% assign cw = 67 %}{% when "9" %}{% assign cw = 65 %}{% when " " %}{% assign cw = 26 %}
+        {% endcase %}
+        {% assign line_units = line_units | plus: cw %}
+      {% endfor %}
+      {% assign line2_raw = cover_line2 | replace: "&amp;", "&" %}
+      {% assign line2_units = 0 %}
+      {% assign line2_chars = cover_line2 | split: "" %}
+      {% for ch in line2_chars %}
+        {% assign cw = 80 %}
+        {% case ch %}
+          {% when "A" %}{% assign cw = 79 %}{% when "B" %}{% assign cw = 77 %}{% when "C" %}{% assign cw = 73 %}{% when "D" %}{% assign cw = 83 %}{% when "E" %}{% assign cw = 67 %}{% when "F" %}{% assign cw = 64 %}{% when "G" %}{% assign cw = 77 %}{% when "H" %}{% assign cw = 81 %}{% when "I" %}{% assign cw = 34 %}{% when "J" %}{% assign cw = 56 %}{% when "K" %}{% assign cw = 75 %}{% when "L" %}{% assign cw = 61 %}{% when "M" %}{% assign cw = 95 %}{% when "N" %}{% assign cw = 81 %}{% when "O" %}{% assign cw = 85 %}{% when "P" %}{% assign cw = 74 %}{% when "Q" %}{% assign cw = 85 %}{% when "R" %}{% assign cw = 74 %}{% when "S" %}{% assign cw = 65 %}{% when "T" %}{% assign cw = 64 %}{% when "U" %}{% assign cw = 79 %}{% when "V" %}{% assign cw = 77 %}{% when "W" %}{% assign cw = 118 %}{% when "X" %}{% assign cw = 74 %}{% when "Y" %}{% assign cw = 69 %}{% when "Z" %}{% assign cw = 68 %}{% when "0" %}{% assign cw = 69 %}{% when "1" %}{% assign cw = 41 %}{% when "2" %}{% assign cw = 60 %}{% when "3" %}{% assign cw = 60 %}{% when "4" %}{% assign cw = 70 %}{% when "5" %}{% assign cw = 61 %}{% when "6" %}{% assign cw = 65 %}{% when "7" %}{% assign cw = 63 %}{% when "8" %}{% assign cw = 67 %}{% when "9" %}{% assign cw = 65 %}{% when " " %}{% assign cw = 26 %}
+        {% endcase %}
+        {% assign line2_units = line2_units | plus: cw %}
+      {% endfor %}
+      {% assign longer = line_units %}
+      {% if line2_units > longer %}{% assign longer = line2_units %}{% endif %}
+      {% assign cover_size = cover_avail | times: 100 | divided_by: longer %}
+      {% if cover_size > 48 %}{% assign cover_size = 48 %}{% endif %}
+    {% endif %}
+    {% if cover_size < 22 %}{% assign cover_size = 22 %}{% endif %}
+    {% if cover_line2 == "" %}
+      {% assign cover_y = 108 %}
+      {% if cover_tag == "fitness" and cover_variant == 0 %}{% assign cover_y = 100 %}{% endif %}
+      {% if cover_tag == "fitness" and cover_variant == 2 %}{% assign cover_y = 118 %}{% endif %}
+      <text x="{{ cover_x }}" y="{{ cover_y }}" font-family="Montserrat, Arial, sans-serif" font-size="{{ cover_size }}" font-weight="800" fill="#FAFBFC">{{ cover_safe }}</text>
+    {% else %}
+      {% assign cover_y1 = 78 %}
+      {% assign cover_y2 = 128 %}
+      {% if cover_tag == "fitness" and cover_variant == 0 %}{% assign cover_y1 = 70 %}{% assign cover_y2 = 114 %}{% endif %}
+      {% if cover_tag == "fitness" and cover_variant == 2 %}{% assign cover_y1 = 96 %}{% assign cover_y2 = 142 %}{% endif %}
+      <text x="{{ cover_x }}" y="{{ cover_y1 }}" font-family="Montserrat, Arial, sans-serif" font-size="{{ cover_size }}" font-weight="800" fill="#FAFBFC">{{ cover_line1 }}</text>
+      <text x="{{ cover_x }}" y="{{ cover_y2 }}" font-family="Montserrat, Arial, sans-serif" font-size="{{ cover_size }}" font-weight="800" fill="#FAFBFC">{{ cover_line2 }}</text>
+    {% endif %}
     {% endif %}
   </svg>
 </span>
