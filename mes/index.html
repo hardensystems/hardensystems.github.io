@@ -23,98 +23,153 @@ image_alt: "The MES Method"
       <p class="mes-price">$19</p>
       <p class="mes-price-note">One-time purchase. A full year of programming.</p>
       <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-hero" data-track-url="{{ polar_checkout }}">Buy for $19</a>
+      <p class="mes-refund">Not for you? Email <a href="mailto:support@hardensystems.com">support@hardensystems.com</a> within 14 days for a full refund. <a href="{{ '/terms/' | relative_url }}">Terms</a></p>
       <p class="mes-legal">Payment and sales tax are handled by Polar, the merchant of record.</p>
       <p class="mes-policies"><a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
       <p class="mes-signin">Already bought it? <a href="{{ mes_app }}" target="_blank" rel="noopener noreferrer">Sign in to the app</a></p>
     </div>
   </header>
 
-  <figure class="mes-mark">
-    <img src="{{ '/assets/mes-method-mark.svg' | relative_url }}" alt="The MES Method" width="220" height="220">
+  <figure class="mes-shot mes-shot-hero">
+    <div class="mes-phone">
+      <img src="{{ '/assets/mes/lift-day.webp' | relative_url }}" alt="MES Method lift day screen with Hack squat sets, a swap button, and a how-to videos link" width="1179" height="2712">
+    </div>
+    <figcaption>A lift day in the app. <span>Example data</span></figcaption>
   </figure>
 
   <section class="mes-band" aria-labelledby="mes-year-heading">
     <div class="mes-band-inner">
       <h2 id="mes-year-heading">One training day at a time</h2>
-      <p class="mes-band-lead">A web app that works on phone and computer. Four 12-week blocks make a full year of programming.</p>
+      <p class="mes-band-lead">A web app for phone and computer. Four 12-week blocks make a full year of programming.</p>
       <div class="mes-pillars">
         <div class="mes-pillar">
           <strong>Mobility</strong>
+          <span>Yoga, twice a week</span>
         </div>
         <div class="mes-pillar">
           <strong>Engine</strong>
+          <span>Zone 2 cardio and core</span>
         </div>
         <div class="mes-pillar">
           <strong>Strength</strong>
+          <span>Full-body lift days</span>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="mes-band is-snow" aria-labelledby="mes-week-heading">
+    <div class="mes-band-inner">
+      <h2 id="mes-week-heading">The week</h2>
+      <p class="mes-band-lead">About an hour a day. If you miss a day, pick up at the next session.</p>
+      <ol class="mes-week">
+        <li><span>Day 1</span> Zone 2 cardio + core</li>
+        <li><span>Day 2</span> Full-body lift A</li>
+        <li><span>Day 3</span> Yoga</li>
+        <li><span>Day 4</span> Full-body lift B</li>
+        <li><span>Day 5</span> Zone 2 cardio + core</li>
+        <li><span>Day 6</span> Yoga</li>
+        <li><span>Day 7</span> Full-body lift A</li>
+      </ol>
+      <p class="mes-note">The next week the lifts flip: B, A, B. Weeks 4, 8 and 12 of each block are lighter. Four 12-week blocks.</p>
+    </div>
+  </section>
+
+  <section class="mes-band" aria-labelledby="mes-screens-heading">
+    <div class="mes-band-inner">
+      <h2 id="mes-screens-heading">Inside the app</h2>
+      <p class="mes-band-lead">Cardio, yoga, and progress, one screen at a time.</p>
+      <div class="mes-shots">
+        <figure class="mes-shot">
+          <div class="mes-phone">
+            <img src="{{ '/assets/mes/zone2-cardio.webp' | relative_url }}" alt="MES Method Zone 2 cardio screen with rowing time, distance, and heart rate fields" width="1179" height="2712" loading="lazy">
+          </div>
+          <figcaption>Thirty easy minutes, then core.</figcaption>
+        </figure>
+        <figure class="mes-shot">
+          <div class="mes-phone">
+            <img src="{{ '/assets/mes/yoga-day.webp' | relative_url }}" alt="MES Method yoga day screen with class choices and a complete session button" width="1179" height="2778" loading="lazy">
+          </div>
+          <figcaption>Yoga needs only floor space.</figcaption>
+        </figure>
+        <figure class="mes-shot">
+          <div class="mes-phone">
+            <img src="{{ '/assets/mes/progress.webp' | relative_url }}" alt="MES Method progress screen with session counts and a compound lift chart" width="1179" height="2586" loading="lazy">
+          </div>
+          <figcaption>Charts from the sessions you log.</figcaption>
+        </figure>
+      </div>
+      <p class="mes-example">Example data</p>
+    </div>
+  </section>
+
+  <section class="mes-band is-snow" aria-labelledby="mes-gear-heading">
+    <div class="mes-band-inner mes-copy">
+      <h2 id="mes-gear-heading">Equipment</h2>
+      <p>It is built for a full gym: barbell, dumbbells, bench, cables and common machines, plus something for cardio. Yoga needs only floor space.</p>
+      <p>Any lift can be swapped for another option on its list. Cardio is your choice, including rowing, walking, running, biking, stair stepper and elliptical.</p>
+      <p>It isn’t a no-equipment or dumbbells-only program.</p>
+    </div>
+  </section>
+
+  <section class="mes-band" aria-labelledby="mes-fit-heading">
+    <div class="mes-band-inner mes-copy">
+      <h2 id="mes-fit-heading">Who it’s for</h2>
+      <p>People who want strength, cardio and mobility in one plan, with a gym, about an hour a day, and a life outside it. Every exercise links to how-to videos, so you don’t need to know every move.</p>
+      <p>It isn’t for anyone without gym access, training for a specific sport or powerlifting meet, or wanting a coach to watch their form.</p>
+    </div>
+  </section>
+
   <section class="mes-band is-snow" aria-labelledby="mes-app-heading">
     <div class="mes-band-inner">
-      <h2 id="mes-app-heading">In the app</h2>
-      <p class="mes-band-lead">Log sets, see progress in charts, and keep history in sync across devices with an account.</p>
+      <h2 id="mes-app-heading">What the app keeps</h2>
       <ul class="mes-features">
         <li>
           <strong>Log sets</strong>
-          <span>Record the work from each training day in the app.</span>
+          <span>Record the work from each training day.</span>
         </li>
         <li>
-          <strong>See progress in charts</strong>
-          <span>Logged sessions show up as charts you can check over time.</span>
+          <strong>See progress</strong>
+          <span>Logged sessions show up as charts over time.</span>
         </li>
         <li>
-          <strong>History syncs across devices</strong>
-          <span>Create an account and your history stays with you on phone and computer.</span>
+          <strong>Sync across devices</strong>
+          <span>An account keeps history with you on phone and computer.</span>
         </li>
         <li>
-          <strong>Logging works offline</strong>
-          <span>You can still log a session when you do not have a connection.</span>
+          <strong>Works offline</strong>
+          <span>You can still log a session without a connection.</span>
         </li>
       </ul>
     </div>
   </section>
 
   <section class="mes-band" aria-labelledby="mes-start-heading">
-    <div class="mes-band-inner">
+    <div class="mes-band-inner mes-copy">
       <h2 id="mes-start-heading">After checkout</h2>
-      <p class="mes-band-lead">You go straight to the app. Create an account to unlock it.</p>
-      <ol class="mes-steps">
-        <li>
-          <div>
-            <strong>Buy once</strong>
-            <span>$19 for a full year of programming. No subscription.</span>
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>Open the app</strong>
-            <span>After checkout you go straight to The MES Method app.</span>
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>Create an account</strong>
-            <span>That account unlocks the program and keeps history in sync.</span>
-          </div>
-        </li>
-      </ol>
+      <p>You go straight to the app. Create an account to unlock the program.</p>
     </div>
   </section>
 
   <section class="mes-band is-snow" aria-labelledby="mes-faq-heading">
     <div class="mes-band-inner">
       <h2 id="mes-faq-heading">Questions</h2>
-      <p class="mes-band-lead">Short answers before you buy.</p>
       <div class="mes-faq">
         <details>
           <summary>What do you get?</summary>
-          <p>A web app with a full year of programming, shown one training day at a time across four 12-week blocks. You can log sets, see progress in charts, sync history across devices with an account, and keep logging when you are offline.</p>
+          <p>A web app with a full year of programming, shown one training day at a time. You can log sets, see progress in charts, and keep logging when you are offline.</p>
         </details>
         <details>
           <summary>Is it a subscription?</summary>
-          <p>No. The MES Method is a one-time $19 purchase for a full year of programming. There is no subscription.</p>
+          <p>No. The MES Method is $19 once. There is no subscription.</p>
+        </details>
+        <details>
+          <summary>What equipment do I need?</summary>
+          <p>A full gym: barbell, dumbbells, bench, cables and common machines, plus something for cardio. Yoga needs only floor space. It isn’t a no-equipment or dumbbells-only program.</p>
+        </details>
+        <details>
+          <summary>Who is it for?</summary>
+          <p>People who want strength, cardio and mobility in one plan, with a gym and about an hour a day. It isn’t for anyone without gym access, training for a specific sport or powerlifting meet, or wanting a coach to watch their form.</p>
         </details>
         <details>
           <summary>What devices does it work on?</summary>
@@ -123,6 +178,10 @@ image_alt: "The MES Method"
         <details>
           <summary>How do I get in after paying?</summary>
           <p>After checkout you go straight to the app and create an account to unlock it. If you already bought it, <a href="{{ mes_app }}" target="_blank" rel="noopener noreferrer">sign in here</a>.</p>
+        </details>
+        <details>
+          <summary>What if it isn’t for me?</summary>
+          <p>Not for you? Email <a href="mailto:support@hardensystems.com">support@hardensystems.com</a> within 14 days for a full refund. The email must come from the address used at checkout. See the <a href="{{ '/terms/' | relative_url }}">Terms</a>.</p>
         </details>
         <details>
           <summary>How do I get help?</summary>
@@ -136,6 +195,7 @@ image_alt: "The MES Method"
     <h2 id="mes-close-heading">A full year, one purchase</h2>
     <p>$19 once. No subscription. No guesswork.</p>
     <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-close" data-track-url="{{ polar_checkout }}">Buy for $19</a>
+    <p class="mes-refund">Not for you? Email <a href="mailto:support@hardensystems.com">support@hardensystems.com</a> within 14 days for a full refund. <a href="{{ '/terms/' | relative_url }}">Terms</a></p>
     <p class="mes-legal">Payment and sales tax are handled by Polar, the merchant of record.</p>
     <p class="mes-policies"><a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
     <p class="mes-support">Need help? <a href="mailto:support@hardensystems.com">support@hardensystems.com</a></p>
