@@ -4,7 +4,7 @@ layout: trust
 permalink: /disclosure/
 eyebrow: Disclosure
 heading: Affiliate & Monetization Disclosure
-updated_label: December 27, 2026
+updated_label: December 29, 2026
 description: Affiliate and monetization disclosure for hardensystems.com, including Amazon Associates, Mint Mobile, Vasa Fitness, MES Method, and advertising.
 ---
 
@@ -20,7 +20,7 @@ hardensystems.com recommends products and programs Luke Harden actually uses or 
 
 - **Mint Mobile.** Some Mint Mobile links are referral links. If you sign up through a referral link, Harden Systems may receive a referral credit or other benefit, and you may receive a promotional offer under Mint Mobile’s current terms.
 - **Vasa Fitness.** Some Vasa Fitness links are referral links. If you join through a referral link, Harden Systems may receive a referral benefit, and you may receive a membership discount under Vasa Fitness’s current terms.
-- **MES Method / Gumroad.** MES Method is Luke Harden’s 12-week fitness program, sold through Gumroad at [hardensystems.gumroad.com](https://hardensystems.gumroad.com/l/MES?layout=profile). Purchases of MES Method are sales of Harden Systems’ own digital product. Newsletter signups tied to MES Method are processed by MailerLite.
+- **MES Method.** The MES Method is Harden Systems’ own digital product: a web app with a full year of training, sold as a one-time $19 purchase on the [MES Method page]({{ '/mes/' | relative_url }}). Payment and sales tax are handled by Polar, the merchant of record. Newsletter signups tied to MES Method are processed by MailerLite.
 
 ## Display advertising
 

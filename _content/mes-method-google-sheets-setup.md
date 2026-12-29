@@ -16,7 +16,7 @@ The MES Method is a hybrid training program built for one hour each day. It comb
 
 The workbook has 84 sessions laid out across 12 weeks. Four 12-week blocks make a full year of programming. Here's the setup walkthrough from the video, in the order I actually click through it.
 
-[Get the MES Method workbook](https://hardensystems.gumroad.com/l/MES)
+[Get The MES Method](/mes/)
 
 ## 1. Make your own copy
 
@@ -111,4 +111,4 @@ Don't overwrite the finished workbook. The record is useful. The new copy is whe
 11. Check the dashboard after a handful of sessions.
 12. After 84 sessions, keep the finished copy and make a new one for the next block.
 
-The MES Method spreadsheet is the product I finished and put online as part of the 30-day goal I wrote about in [The Strangest Secret and the 30-Day Goal I Tried](/lucas-harden/content/the-strangest-secret-book-review/). The workbook itself is here: [Get the MES Method](https://hardensystems.gumroad.com/l/MES).
+The MES Method spreadsheet is the product I finished and put online as part of the 30-day goal I wrote about in [The Strangest Secret and the 30-Day Goal I Tried](/lucas-harden/content/the-strangest-secret-book-review/). The current product page is here: [Get The MES Method](/mes/).

@@ -4,7 +4,7 @@ layout: trust
 permalink: /terms/
 eyebrow: Terms
 heading: Terms of Use
-updated_label: December 27, 2026
+updated_label: December 29, 2026
 description: Terms of Use for hardensystems.com. Informational content only, with notes on advice, intellectual property, third-party links, and liability.
 ---
 
@@ -26,7 +26,7 @@ Product names, logos, and trademarks belong to their owners. Amazon, and the Ama
 
 ## Third-party links and products
 
-The site links to third-party websites and products, including Amazon, Gumroad, Mint Mobile, Vasa Fitness, YouTube, TikTok, and others. We do not control those sites. Their terms and privacy policies apply when you leave hardensystems.com. A link is not a guarantee of price, availability, or fitness for a particular purpose. Check the retailer’s current listing before you buy.
+The site links to third-party websites and products, including Amazon, Polar, Mint Mobile, Vasa Fitness, YouTube, TikTok, and others. We do not control those sites. Their terms and privacy policies apply when you leave hardensystems.com. A link is not a guarantee of price, availability, or fitness for a particular purpose. Check the retailer’s current listing before you buy.
 
 Some links are affiliate or referral links. See the [Disclosure]({{ '/disclosure/' | relative_url }}) page.
 

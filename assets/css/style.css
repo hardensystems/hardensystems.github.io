@@ -50,6 +50,7 @@ a{color:var(--graphite)}
 }
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.page-full{width:100%}
 
 .site-header{
   position:sticky;
@@ -908,6 +909,272 @@ input.form-control,
   .latest-thumb{width:112px}
   .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.mes-page{color:var(--graphite)}
+.mes-hero{
+  padding:36px 20px 28px;
+  text-align:center;
+}
+.mes-hero-inner{max-width:680px;margin:0 auto}
+.mes-kicker{
+  margin:0 0 14px;
+  color:var(--graphite-soft);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.mes-hero h1{
+  margin:0 0 16px;
+  font-size:clamp(32px,8.6vw,76px);
+  font-weight:800;
+  letter-spacing:-0.055em;
+  line-height:.96;
+}
+.mes-hero h1 span{display:block}
+.mes-tagline{
+  margin:0 auto 28px;
+  max-width:28ch;
+  color:var(--graphite-soft);
+  font-size:17px;
+  font-weight:500;
+  line-height:1.5;
+}
+.mes-price{
+  margin:0;
+  font-size:32px;
+  font-weight:800;
+  letter-spacing:-0.04em;
+  line-height:1;
+}
+.mes-price-note{
+  margin:8px 0 22px;
+  color:var(--graphite-soft);
+  font-size:14px;
+  font-weight:500;
+}
+.mes-buy{
+  width:100%;
+  max-width:320px;
+  min-height:52px;
+  font-size:13px;
+}
+.mes-legal{
+  margin:14px auto 0;
+  max-width:34ch;
+  color:var(--graphite-soft);
+  font-size:12px;
+  font-weight:500;
+  line-height:1.5;
+}
+.mes-signin{
+  margin:18px 0 0;
+  font-size:14px;
+  font-weight:600;
+}
+.mes-signin a{
+  color:var(--graphite);
+  text-decoration:none;
+  border-bottom:1px solid var(--silver);
+}
+.mes-mark{
+  display:flex;
+  justify-content:center;
+  padding:8px 20px 40px;
+}
+.mes-mark img{
+  width:min(280px,72vw);
+  border-radius:28px;
+  background:#1B2430;
+}
+.mes-band{
+  padding:48px 20px;
+  background:var(--white);
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+}
+.mes-band.is-snow{
+  background:var(--snow);
+  border-bottom:0;
+}
+.mes-band-inner{max-width:880px;margin:0 auto}
+.mes-band h2{
+  margin:0 0 12px;
+  font-size:clamp(28px,7vw,42px);
+  font-weight:800;
+  letter-spacing:-0.045em;
+  line-height:1.05;
+  text-align:center;
+}
+.mes-band-lead{
+  margin:0 auto 32px;
+  max-width:36ch;
+  color:var(--graphite-soft);
+  font-size:16px;
+  line-height:1.55;
+  text-align:center;
+}
+.mes-pillars{
+  display:grid;
+  gap:12px;
+}
+.mes-pillar{
+  padding:22px 18px;
+  background:var(--snow);
+  border:1px solid var(--hairline);
+  border-radius:16px;
+  text-align:center;
+}
+.mes-pillar strong{
+  display:block;
+  margin-bottom:6px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+}
+.mes-pillar span{
+  color:var(--graphite-soft);
+  font-size:14px;
+  font-weight:500;
+}
+.mes-features{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.mes-features li{
+  padding:20px 0;
+  border-top:1px solid var(--hairline);
+}
+.mes-features li:last-child{border-bottom:1px solid var(--hairline)}
+.mes-features strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+}
+.mes-features span{
+  color:var(--graphite-soft);
+  font-size:15px;
+  line-height:1.5;
+}
+.mes-steps{
+  display:grid;
+  gap:18px;
+  margin:0;
+  padding:0;
+  list-style:none;
+  counter-reset:mes-step;
+}
+.mes-steps li{
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:12px;
+  align-items:start;
+}
+.mes-steps li::before{
+  counter-increment:mes-step;
+  content:counter(mes-step);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--graphite);
+  color:var(--snow);
+  font-size:13px;
+  font-weight:800;
+}
+.mes-steps strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:16px;
+  font-weight:800;
+}
+.mes-steps span{
+  color:var(--graphite-soft);
+  font-size:14px;
+  line-height:1.5;
+}
+.mes-faq{max-width:680px;margin:0 auto}
+.mes-faq details{
+  border-top:1px solid var(--hairline);
+  padding:0;
+}
+.mes-faq details:last-child{border-bottom:1px solid var(--hairline)}
+.mes-faq summary{
+  cursor:pointer;
+  list-style:none;
+  padding:18px 28px 18px 0;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  position:relative;
+}
+.mes-faq summary::-webkit-details-marker{display:none}
+.mes-faq summary::after{
+  content:"+";
+  position:absolute;
+  right:0;
+  top:16px;
+  color:var(--silver-dim);
+  font-size:22px;
+  font-weight:500;
+  line-height:1;
+}
+.mes-faq details[open] summary::after{content:"–"}
+.mes-faq details p{
+  margin:0 0 18px;
+  color:var(--graphite-soft);
+  font-size:15px;
+  line-height:1.6;
+}
+.mes-faq a{color:var(--graphite);font-weight:700}
+.mes-close{
+  padding:56px 20px 28px;
+  text-align:center;
+}
+.mes-close h2{
+  margin:0 0 10px;
+  font-size:clamp(28px,7vw,40px);
+  font-weight:800;
+  letter-spacing:-0.045em;
+}
+.mes-close p{
+  margin:0 auto 22px;
+  max-width:32ch;
+  color:var(--graphite-soft);
+  font-size:16px;
+}
+.mes-support{
+  margin:28px auto 8px;
+  max-width:36ch;
+  color:var(--graphite-soft);
+  font-size:14px;
+  text-align:center;
+}
+.mes-support a{color:var(--graphite);font-weight:700}
+
+@media(min-width:760px){
+  .mes-hero{padding:64px 24px 36px}
+  .mes-hero h1{font-size:76px}
+  .mes-tagline{font-size:20px;max-width:34ch}
+  .mes-buy{width:auto;min-width:240px}
+  .mes-mark{padding-bottom:56px}
+  .mes-mark img{width:320px;border-radius:32px}
+  .mes-band{padding:72px 24px}
+  .mes-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .mes-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+  .mes-features li:nth-child(odd){padding-right:8px}
+  .mes-features li:nth-child(n+3){border-bottom:1px solid var(--hairline)}
+  .mes-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .mes-steps li{grid-template-columns:1fr;gap:14px}
+  .mes-close{padding:80px 24px 36px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.product-card,.offer-card,.creator-card,.door,.shop-card,.thumb-card,.product-card-arrow,.reveal,.category-door{

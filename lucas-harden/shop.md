@@ -34,7 +34,9 @@ description: Amazon products, the Harden Systems storefront, and other recommend
   {% assign shop_items = site.shop | sort: "order" %}
   {% for item in shop_items %}
   {% unless item.link contains "a.co/d/0aMQtNqx" %}
-  <a class="shop-card" href="{{ item.link }}" target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %} sponsored{% endif %}" data-track-product="{{ item.title | escape }}" data-track-section="shop-other" data-track-url="{{ item.link | escape }}">
+  {% assign item_href = item.link %}
+  {% unless item.link contains "http" %}{% assign item_href = item.link | relative_url %}{% endunless %}
+  <a class="shop-card" href="{{ item_href }}"{% if item.link contains "http" %} target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %} sponsored{% endif %}"{% endif %} data-track-product="{{ item.title | escape }}" data-track-section="shop-other" data-track-url="{% if item.link contains 'http' %}{{ item.link | escape }}{% else %}{{ item_href | absolute_url }}{% endif %}">
     <div class="shop-card-img"><img src="{{ item.logo | relative_url }}" alt="{{ item.title }}"></div>
     <div class="shop-card-title">{{ item.title }}</div>
     <div class="shop-card-sub">{{ item.description }}</div>
