@@ -6,46 +6,73 @@
 {% if thumb %}
 <img class="latest-thumb" src="{% unless thumb contains 'http' %}{{ thumb | relative_url }}{% else %}{{ thumb }}{% endunless %}" alt="">
 {% else %}
-{% assign cover_label = "NOTE" %}
 {% assign cover_tag = thumb_item.tags | first %}
-{% if thumb_item.slug == "fit-lifting-cardio-and-yoga-into-one-hour-a-day" %}
-  {% assign cover_label = "1 HOUR" %}
-{% elsif thumb_item.slug == "gmail-inbox-reset" or thumb_item.url == "/gmail/" %}
-  {% assign cover_label = "INBOX" %}
-{% elsif thumb_item.slug == "investing-for-beginners-tiktok" %}
-  {% assign cover_label = "START" %}
-{% elsif cover_tag == "fitness" %}
-  {% assign cover_label = "TRAIN" %}
-{% elsif cover_tag == "finance" %}
-  {% assign cover_label = "MONEY" %}
-{% elsif cover_tag == "tech-tips" %}
-  {% assign cover_label = "SETUP" %}
-{% elsif cover_tag == "diy" %}
-  {% assign cover_label = "FIX" %}
-{% elsif cover_tag == "recipes" %}
-  {% assign cover_label = "COOK" %}
-{% elsif cover_tag == "review" %}
-  {% assign cover_label = "TRY" %}
+{% assign cover_label = thumb_item.cover %}
+{% if cover_label == nil or cover_label == "" %}
+  {% if thumb_item.slug == "fit-lifting-cardio-and-yoga-into-one-hour-a-day" %}
+    {% assign cover_label = "1 HOUR" %}
+  {% elsif thumb_item.slug == "gmail-inbox-reset" or thumb_item.url == "/gmail/" %}
+    {% assign cover_label = "INBOX RESET" %}
+  {% elsif thumb_item.slug == "investing-for-beginners-tiktok" %}
+    {% assign cover_label = "INVEST EARLY" %}
+  {% elsif cover_tag == "fitness" %}
+    {% assign cover_label = "TRAIN" %}
+  {% elsif cover_tag == "finance" %}
+    {% assign cover_label = "MONEY" %}
+  {% elsif cover_tag == "tech-tips" %}
+    {% assign cover_label = "SETUP" %}
+  {% elsif cover_tag == "diy" %}
+    {% assign cover_label = "FIX" %}
+  {% elsif cover_tag == "recipes" %}
+    {% assign cover_label = "COOK" %}
+  {% elsif cover_tag == "review" %}
+    {% assign cover_label = "NOTES" %}
+  {% else %}
+    {% assign cover_label = "READ" %}
+  {% endif %}
 {% endif %}
+{% assign cover_label = cover_label | upcase | escape %}
+{% assign cover_words = cover_label | split: " " %}
+{% assign cover_variant = thumb_item.slug | size | modulo: 3 %}
+{% if thumb_item.slug == "fit-lifting-cardio-and-yoga-into-one-hour-a-day" %}{% assign cover_variant = 0 %}{% endif %}
 <span class="latest-thumb latest-cover" aria-hidden="true">
   <svg viewBox="0 0 320 180" role="presentation" focusable="false">
-    <rect width="320" height="180" fill="#FAFBFC"/>
-    <rect x="10" y="10" width="300" height="160" rx="14" fill="#FFFFFF" stroke="#B5C0CE" stroke-width="2"/>
-    {% if cover_label == "1 HOUR" %}
-    <rect x="78" y="58" width="36" height="8" rx="4" fill="#9B7EBD"/>
-    <rect x="142" y="58" width="36" height="8" rx="4" fill="#4A7856"/>
-    <rect x="206" y="58" width="36" height="8" rx="4" fill="#2C5F7C"/>
-    {% elsif cover_label == "INBOX" %}
-    <rect x="118" y="48" width="84" height="56" rx="6" fill="none" stroke="#272A2F" stroke-width="4"/>
-    <path d="M122 54 L160 82 L198 54" fill="none" stroke="#272A2F" stroke-width="4" stroke-linejoin="round"/>
-    {% elsif cover_label == "START" %}
-    <path d="M96 108 L132 92 L168 98 L224 62" fill="none" stroke="#272A2F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="224" cy="62" r="6" fill="#2C5F7C"/>
+    <rect width="320" height="180" fill="#272A2F"/>
+    {% if cover_tag == "fitness" %}
+      {% if cover_variant == 0 %}
+      <rect x="0" y="132" width="320" height="16" fill="#9B7EBD"/>
+      <rect x="0" y="148" width="320" height="16" fill="#4A7856"/>
+      <rect x="0" y="164" width="320" height="16" fill="#2C5F7C"/>
+      {% elsif cover_variant == 1 %}
+      <rect x="0" y="0" width="18" height="180" fill="#9B7EBD"/>
+      <rect x="18" y="0" width="14" height="180" fill="#4A7856"/>
+      <rect x="32" y="0" width="14" height="180" fill="#2C5F7C"/>
+      {% else %}
+      <rect x="0" y="0" width="320" height="16" fill="#9B7EBD"/>
+      <rect x="0" y="16" width="320" height="12" fill="#4A7856"/>
+      <rect x="0" y="28" width="320" height="12" fill="#2C5F7C"/>
+      {% endif %}
+    {% elsif cover_tag == "finance" or thumb_item.slug == "investing-for-beginners-tiktok" %}
+      <rect x="0" y="156" width="320" height="24" fill="#B5C0CE"/>
+      <rect x="268" y="0" width="52" height="180" fill="#2C5F7C"/>
+    {% elsif cover_tag == "tech-tips" or thumb_item.url == "/gmail/" %}
+      <rect x="0" y="0" width="28" height="180" fill="#B5C0CE"/>
+      <rect x="0" y="148" width="320" height="32" fill="#4A7856"/>
     {% else %}
-    <rect x="124" y="54" width="72" height="8" rx="4" fill="#B5C0CE"/>
-    <rect x="136" y="72" width="48" height="8" rx="4" fill="#272A2F"/>
+      <rect x="0" y="164" width="320" height="16" fill="#B5C0CE"/>
+      <rect x="292" y="0" width="28" height="180" fill="#9B7EBD"/>
     {% endif %}
-    <text x="160" y="138" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.5" fill="#272A2F">{{ cover_label }}</text>
+    {% assign cover_x = 24 %}
+    {% if cover_tag == "fitness" and cover_variant == 1 %}{% assign cover_x = 58 %}{% endif %}
+    {% if cover_tag == "tech-tips" or thumb_item.url == "/gmail/" %}{% assign cover_x = 44 %}{% endif %}
+    {% if cover_label == "1 HOUR" %}
+    <text x="{{ cover_x }}" y="96" font-family="Montserrat, Arial, sans-serif" font-size="62" font-weight="800" fill="#FAFBFC">1 HOUR</text>
+    {% elsif cover_words.size > 1 %}
+    <text x="{{ cover_x }}" y="78" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">{{ cover_words[0] }}</text>
+    <text x="{{ cover_x }}" y="130" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFBFC">{{ cover_words[1] }}</text>
+    {% else %}
+    <text x="{{ cover_x }}" y="112" font-family="Montserrat, Arial, sans-serif" font-size="64" font-weight="800" fill="#FAFBFC">{{ cover_label }}</text>
+    {% endif %}
   </svg>
 </span>
 {% endif %}

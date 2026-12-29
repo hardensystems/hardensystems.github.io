@@ -550,6 +550,8 @@ a{color:var(--graphite)}
   display:block;
   overflow:hidden;
   padding:0;
+  background:#272A2F;
+  border-color:#272A2F;
 }
 .latest-cover svg{
   display:block;
