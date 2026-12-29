@@ -24,7 +24,7 @@ The Amazon Storefront URL lives in `_data/storefront.yml`.
 
 ## Full catalog
 
-The catalog lives in `assets/data/catalog.json`. Dead Amazon ASINs whose product pages no longer exist are omitted. Each remaining item stores a product photo in `image`: a local studio shot for highlighted gear, or a verified `https://m.media-amazon.com/images/I/...` URL. The shop pages load the catalog in the browser as the same 4-up / 2-up studio cards as the highlighted grid, with live search, category pills, Repeat Buys, Top Picks / Most Re-bought / Newest sorting, and Show more. Every catalog URL includes `tag=lucaszh-20`.
+The catalog lives in `assets/data/catalog.json`. Dead Amazon ASINs whose product pages no longer exist are omitted. Each remaining item stores a product photo in `image`: a local studio shot for highlighted gear, or a verified `https://m.media-amazon.com/images/I/...` URL. Sort order is stored as unique positions in `rank_top`, `rank_repeat`, and `rank_recent`. The shop pages load the catalog in the browser as the same 4-up / 2-up studio cards as the highlighted grid, with live search, category pills, Repeat Buys, Top Picks / Most Re-bought / Newest sorting, and Show more. Every catalog URL includes `tag=lucaszh-20`.
 
 ## Turn on per-product click analytics
 

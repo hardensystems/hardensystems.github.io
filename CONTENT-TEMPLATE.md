@@ -61,7 +61,7 @@ and reference it with a `thumbnail:` field instead of `video_id`.
 Homepage, `/lucas-harden/`, and `/lucas-harden/shop/` all read `_data/products.yml`.
 Copy one product block, paste the affiliate link, set `group` (`featured` for the high-click grid, `parts` for RO System & DIY Parts), `keywords`, and `order`, and commit.
 Keep existing `amzn.to` links as issued. New Amazon items use `https://www.amazon.com/dp/<ASIN>?tag=lucaszh-20`.
-The broader catalog is `assets/data/catalog.json`. Each catalog item needs an `image` URL so the photo card can render.
+The broader catalog is `assets/data/catalog.json`. Each catalog item needs an `image` URL so the photo card can render, plus unique `rank_top`, `rank_repeat`, and `rank_recent` positions for sorting.
 If the write-up features that product, add:
 
 ```
