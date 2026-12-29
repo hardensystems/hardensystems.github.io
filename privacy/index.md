@@ -5,10 +5,10 @@ permalink: /privacy/
 eyebrow: Privacy
 heading: Privacy Policy
 updated_label: December 29, 2026
-description: Privacy Policy for hardensystems.com covering analytics, newsletter signups, cookies, Google AdSense, and affiliate links.
+description: Privacy Policy for hardensystems.com covering analytics, newsletter signups, MES Method purchases and the app, cookies, Google AdSense, and affiliate links.
 ---
 
-This Privacy Policy explains how **hardensystems.com** (“the site,” “we”) handles information when you visit. It is written for readers of Harden Systems. If you have a privacy question, email [jmtluke@gmail.com](mailto:jmtluke@gmail.com).
+This Privacy Policy explains how **hardensystems.com** (“the site,” “we”) handles information when you visit. It also covers MES Method purchases and the app. It is written for readers of Harden Systems. If you have a privacy question about the site, email [jmtluke@gmail.com](mailto:jmtluke@gmail.com). MES Method questions go to [support@hardensystems.com](mailto:support@hardensystems.com).
 
 ## Who we are
 
@@ -22,6 +22,16 @@ You can browse the site without creating an account. We collect information only
 - **MailerLite newsletter signups.** If you join a Harden Systems email list, such as the MES Method signup, you submit your email address to MailerLite. MailerLite processes that address so we can send the list you requested. MailerLite’s own privacy policy also applies to that processing.
 - **Optional outbound click analytics.** The site can record outbound product and affiliate clicks if an optional analytics tool is enabled in the site configuration (for example GoatCounter, Plausible, or Google Analytics 4). Those tools are off unless a tracking ID is configured. When they are on, a click may record the product name, the page section, and the destination URL.
 - **Email you send us.** If you write to [jmtluke@gmail.com](mailto:jmtluke@gmail.com), we receive the address and message you send, and we use them to reply.
+
+## MES Method purchases and the app
+
+The MES Method is sold on the [MES Method page]({{ '/mes/' | relative_url }}). Polar processes the payment as the seller of record. We do not receive your full card number.
+
+If you create an app account, the account stores your email address, setup choices including age, and training logs. That account data syncs through Supabase. Polar sends your receipt. Account emails and unlock codes are sent through Resend.
+
+The app includes **Clear this device** and **Erase all data**. Clear this device removes the copy stored in that browser. If you are signed in, it signs you out on that device and leaves the cloud copy in place. Erase all data deletes the training record in the cloud, including workout history and saved setup, and on the device. It does not delete the account or the purchase record. To delete your account, email [support@hardensystems.com](mailto:support@hardensystems.com).
+
+Questions about an MES Method purchase or the app: [support@hardensystems.com](mailto:support@hardensystems.com).
 
 ## Cookies
 
@@ -59,7 +69,7 @@ We use the information above to operate the site, answer messages, send newslett
 
 ## Third-party services
 
-The site relies on services that have their own privacy practices, including Cloudflare, MailerLite, Amazon, Polar, YouTube, TikTok, and — when enabled — Google AdSense or optional analytics providers. Their policies govern data they collect on their own platforms.
+The site relies on services that have their own privacy practices, including Cloudflare, MailerLite, Amazon, Polar, Supabase, Resend, YouTube, TikTok, and — when enabled — Google AdSense or optional analytics providers. Their policies govern data they collect on their own platforms.
 
 ## Children
 

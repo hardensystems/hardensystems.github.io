@@ -5,7 +5,7 @@ permalink: /terms/
 eyebrow: Terms
 heading: Terms of Use
 updated_label: December 29, 2026
-description: Terms of Use for hardensystems.com. Informational content only, with notes on advice, intellectual property, third-party links, and liability.
+description: Terms of Use for hardensystems.com. Informational content only, with notes on advice, The MES Method, intellectual property, third-party links, and liability.
 ---
 
 These Terms of Use govern your use of **hardensystems.com**. By using the site, you agree to these terms. If you do not agree, please do not use the site.
@@ -17,6 +17,14 @@ Harden Systems publishes product notes, guides, and personal write-ups. The cont
 ## No professional, financial, or medical advice
 
 Nothing on this site is professional, financial, tax, legal, fitness, or medical advice. Product mentions, money notes, training notes, and household fixes are personal experience. Talk to a qualified professional before you make decisions that affect your health, money, or safety. Use tools, chemicals, electrical work, and repairs at your own risk.
+
+## The MES Method
+
+The MES Method is a one-time $19 purchase. It gives one person access to the web app and a full year of programming. It is not a subscription.
+
+The program is general fitness information. It is not medical advice. Talk to a qualified professional before you start or change a training program, especially if you have a health concern.
+
+**Refunds.** If The MES Method isn't for you, email [support@hardensystems.com](mailto:support@hardensystems.com) from the address you used at checkout within 14 days of purchase, and we'll refund you in full. Refunds usually appear within 5–10 business days, and app access ends when the refund is issued.
 
 ## Intellectual property
 
