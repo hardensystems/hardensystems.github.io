@@ -8,7 +8,7 @@ updated_label: December 29, 2026
 description: Privacy Policy for hardensystems.com covering analytics, newsletter signups, MES Method purchases and the app, cookies, Google AdSense, and affiliate links.
 ---
 
-This Privacy Policy explains how **hardensystems.com** (“the site,” “we”) handles information when you visit. It also covers MES Method purchases and the app. It is written for readers of Harden Systems. If you have a privacy question about the site, email [jmtluke@gmail.com](mailto:jmtluke@gmail.com). MES Method questions go to [support@hardensystems.com](mailto:support@hardensystems.com).
+This Privacy Policy explains how **hardensystems.com** (“the site,” “we”) handles information when you visit. It also covers MES Method purchases and the app. It is written for readers of Harden Systems. If you have a privacy question about the site or The MES Method, email [support@hardensystems.com](mailto:support@hardensystems.com).
 
 ## Who we are
 
@@ -21,7 +21,7 @@ You can browse the site without creating an account. We collect information only
 - **Cloudflare Web Analytics.** The site uses Cloudflare Web Analytics to understand aggregate traffic, such as pages viewed and general performance. Cloudflare Web Analytics is designed to work without cookies and without tracking you across other websites.
 - **MailerLite newsletter signups.** If you join a Harden Systems email list, such as the MES Method signup, you submit your email address to MailerLite. MailerLite processes that address so we can send the list you requested. MailerLite’s own privacy policy also applies to that processing.
 - **Optional outbound click analytics.** The site can record outbound product and affiliate clicks if an optional analytics tool is enabled in the site configuration (for example GoatCounter, Plausible, or Google Analytics 4). Those tools are off unless a tracking ID is configured. When they are on, a click may record the product name, the page section, and the destination URL.
-- **Email you send us.** If you write to [jmtluke@gmail.com](mailto:jmtluke@gmail.com), we receive the address and message you send, and we use them to reply.
+- **Email you send us.** If you write to [support@hardensystems.com](mailto:support@hardensystems.com), we receive the address and message you send, and we use them to reply.
 
 ## MES Method purchases and the app
 
@@ -79,7 +79,7 @@ This site is intended for a general audience and is not directed at children und
 
 - Unsubscribe from a MailerLite email using the link in that message.
 - Use the Google and AboutAds links above to limit personalized ads.
-- Email [jmtluke@gmail.com](mailto:jmtluke@gmail.com) to ask what newsletter data we hold for your address, or to request deletion of a message you sent us.
+- Email [support@hardensystems.com](mailto:support@hardensystems.com) to ask what newsletter data we hold for your address, or to request deletion of a message you sent us.
 
 ## Changes
 
@@ -89,5 +89,5 @@ We may update this policy as the site changes. The date at the top of this page 
 
 Luke Harden  
 Harden Systems  
-[jmtluke@gmail.com](mailto:jmtluke@gmail.com)  
+[support@hardensystems.com](mailto:support@hardensystems.com)  
 [https://hardensystems.com](https://hardensystems.com)

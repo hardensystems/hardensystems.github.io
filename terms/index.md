@@ -52,6 +52,6 @@ We may update these terms. The date at the top of this page is the latest revisi
 
 ## Contact
 
-Questions about these terms: [jmtluke@gmail.com](mailto:jmtluke@gmail.com).
+Questions about these terms: [support@hardensystems.com](mailto:support@hardensystems.com).
 
 Related pages: [Privacy Policy]({{ '/privacy/' | relative_url }}) · [Disclosure]({{ '/disclosure/' | relative_url }}) · [Contact]({{ '/contact/' | relative_url }})
