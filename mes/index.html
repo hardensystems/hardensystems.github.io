@@ -9,9 +9,11 @@ image: "/assets/mes-method-share.png"
 image_width: 1200
 image_height: 630
 image_alt: "The MES Method"
+mes_price: "$19"
 ---
 {% assign polar_checkout = "https://buy.polar.sh/polar_cl_nIhwT5u0gffiA6nTvQV0BnxNhGpycnPncdvaQ0d44aF" %}
 {% assign mes_app = "https://mes.hardensystems.com" %}
+{% assign mes_price = page.mes_price %}
 <article class="mes-page">
   <header class="mes-hero">
     <div class="mes-hero-inner">
@@ -20,9 +22,9 @@ image_alt: "The MES Method"
         <span>The MES Method</span>
       </h1>
       <p class="mes-tagline">Mobility. Engine. Strength. One structured year of training—no guesswork, no subscription.</p>
-      <p class="mes-price">$19</p>
+      <p class="mes-price">{{ mes_price }}</p>
       <p class="mes-price-note">One-time purchase. A full year of programming.</p>
-      <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-hero" data-track-url="{{ polar_checkout }}">Buy for $19</a>
+      <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-hero" data-track-url="{{ polar_checkout }}">Buy for {{ mes_price }}</a>
       <p class="mes-refund">Not for you? Email <a href="mailto:support@hardensystems.com">support@hardensystems.com</a> within 14 days for a full refund. <a href="{{ '/terms/' | relative_url }}">Terms</a></p>
       <p class="mes-legal">Payment and sales tax are handled by Polar, the merchant of record.</p>
       <p class="mes-policies"><a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
@@ -161,7 +163,7 @@ image_alt: "The MES Method"
         </details>
         <details>
           <summary>Is it a subscription?</summary>
-          <p>No. The MES Method is $19 once. There is no subscription.</p>
+          <p>No. It's a one-time purchase, and there's no subscription.</p>
         </details>
         <details>
           <summary>What equipment do I need?</summary>
@@ -193,8 +195,8 @@ image_alt: "The MES Method"
 
   <section class="mes-close" aria-labelledby="mes-close-heading">
     <h2 id="mes-close-heading">A full year, one purchase</h2>
-    <p>$19 once. No subscription. No guesswork.</p>
-    <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-close" data-track-url="{{ polar_checkout }}">Buy for $19</a>
+    <p>One-time purchase. No subscription. No guesswork.</p>
+    <a class="btn mes-buy" href="{{ polar_checkout }}" target="_blank" rel="noopener noreferrer" data-track-product="MES Method" data-track-section="mes-close" data-track-url="{{ polar_checkout }}">Buy for {{ mes_price }}</a>
     <p class="mes-refund">Not for you? Email <a href="mailto:support@hardensystems.com">support@hardensystems.com</a> within 14 days for a full refund. <a href="{{ '/terms/' | relative_url }}">Terms</a></p>
     <p class="mes-legal">Payment and sales tax are handled by Polar, the merchant of record.</p>
     <p class="mes-policies"><a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
