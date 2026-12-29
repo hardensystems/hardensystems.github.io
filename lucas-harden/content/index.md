@@ -34,13 +34,20 @@ description: "Harden Systems content filed by topic: DIY, recipes, fitness, fina
   <div class="rule"></div>
 </div>
 
-<div class="latest-list">
+<div class="content-filters" data-content-filters role="group" aria-label="Filter content">
+  <button class="content-filter is-active" type="button" data-content-filter="all" aria-pressed="true">All</button>
+  <button class="content-filter" type="button" data-content-filter="videos" aria-pressed="false">Videos</button>
+  <button class="content-filter" type="button" data-content-filter="articles" aria-pressed="false">Articles</button>
+</div>
+
+<div class="latest-list" data-content-list>
   {% assign items = site.content | sort: "date" | reverse %}
   {% for item in items %}
-  {% assign thumb = item.thumbnail %}
-  {% if item.video_id and item.platform == "YouTube" %}{% assign thumb = "https://img.youtube.com/vi/" | append: item.video_id | append: "/hqdefault.jpg" %}{% endif %}
-  <a class="latest-item" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener"{% endif %}>
-    {% if thumb %}<img class="latest-thumb" src="{% unless thumb contains 'http' %}{{ thumb | relative_url }}{% else %}{{ thumb }}{% endunless %}" alt="">{% endif %}
+  {% assign content_kind = "article" %}
+  {% if item.video_id or item.platform == "YouTube" or item.platform == "TikTok" %}{% assign content_kind = "video" %}{% endif %}
+  {% if item.external_url contains "youtube.com" or item.external_url contains "youtu.be" or item.external_url contains "tiktok.com" %}{% assign content_kind = "video" %}{% endif %}
+  <a class="latest-item" data-content-kind="{{ content_kind }}" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener"{% endif %}>
+    {% include content-thumb.html item=item %}
     <div class="latest-text">
       <span class="title">{{ item.title }}</span>
       <span class="tag">{% if item.tags %}{{ item.tags | join: ", " }}{% endif %}</span>

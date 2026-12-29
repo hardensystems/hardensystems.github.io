@@ -121,10 +121,8 @@ layout: default
               {% endif %}
             {% endfor %}
             {% if related_match %}
-              {% assign related_thumb = related_match.thumbnail %}
-              {% if related_match.video_id and related_match.platform == "YouTube" %}{% assign related_thumb = "https://img.youtube.com/vi/" | append: related_match.video_id | append: "/hqdefault.jpg" %}{% endif %}
               <a class="latest-item" href="{{ related_match.url | relative_url }}">
-                {% if related_thumb %}<img class="latest-thumb" src="{% unless related_thumb contains 'http' %}{{ related_thumb | relative_url }}{% else %}{{ related_thumb }}{% endunless %}" alt="">{% endif %}
+                {% include content-thumb.html item=related_match %}
                 <div class="latest-text">
                   <span class="title">{{ related_match.title }}</span>
                   <span class="tag">{% if related_match.tags %}{{ related_match.tags | first }}{% endif %}</span>
@@ -145,10 +143,8 @@ layout: default
         {% assign related_items = site.content | sort: "date" | reverse %}
         {% for item in related_items %}
           {% if item.url != page.url and related_shown < 3 %}
-            {% assign related_thumb = item.thumbnail %}
-            {% if item.video_id and item.platform == "YouTube" %}{% assign related_thumb = "https://img.youtube.com/vi/" | append: item.video_id | append: "/hqdefault.jpg" %}{% endif %}
             <a class="latest-item" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
-              {% if related_thumb %}<img class="latest-thumb" src="{% unless related_thumb contains 'http' %}{{ related_thumb | relative_url }}{% else %}{{ related_thumb }}{% endunless %}" alt="">{% endif %}
+              {% include content-thumb.html item=item %}
               <div class="latest-text">
                 <span class="title">{{ item.title }}</span>
                 <span class="tag">{% if item.tags %}{{ item.tags | first }}{% endif %}{% if item.platform %} · {{ item.platform }}{% endif %}</span>
