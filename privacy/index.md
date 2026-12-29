@@ -27,9 +27,9 @@ You can browse the site without creating an account. We collect information only
 
 The MES Method is sold on the [MES Method page]({{ '/mes/' | relative_url }}). Polar processes the payment as the seller of record. We do not receive your full card number.
 
-If you create an app account, the account stores your email address, setup choices including age, and training logs. That account data syncs through Supabase. Purchase emails and account emails go through Resend.
+If you create an app account, the account stores your email address, setup choices including age, and training logs. That account data syncs through Supabase. Polar sends your receipt. Account emails and unlock codes are sent through Resend.
 
-The app includes **Clear this device** and **Erase all data**. Clear this device removes the copy stored in that browser. If you are signed in, it signs you out on that device and leaves the cloud copy in place. Erase all data permanently deletes workout history on the device and in the cloud.
+The app includes **Clear this device** and **Erase all data**. Clear this device removes the copy stored in that browser. If you are signed in, it signs you out on that device and leaves the cloud copy in place. Erase all data deletes the training record in the cloud, including workout history and saved setup, and on the device. It does not delete the account or the purchase record. To delete your account, email [support@hardensystems.com](mailto:support@hardensystems.com).
 
 Questions about an MES Method purchase or the app: [support@hardensystems.com](mailto:support@hardensystems.com).
 
