@@ -1,18 +1,20 @@
 ---
 title: "How to Set Up the MES Method in Google Sheets"
 date: 2026-08-12
-updated: 2026-12-27
+updated: 2026-12-29
 author: "Luke Harden"
 tags: [fitness]
 platform: "YouTube"
 video_id: "_ugnLCFv-_4"
-description: "Set up the MES Method Google Sheets workbook: make a copy, choose Block 1, log the next session, and check the dashboard."
+description: "Setup help for the MES Method Google Sheets workbook. The MES Method is now a web app: $19 once for a full year of programming."
 related:
   - the-strangest-secret-book-review
   - investing-for-beginners-tiktok
 ---
 
-The MES Method is a hybrid training program built for one hour each day. It combines mobility, engine, and strength, and the whole thing lives in a Google Sheets workbook you own. There is no subscription or app. You make a copy, set it up once, then log the next session.
+The MES Method is now a web app for phone and computer. It is $19 once for a full year of programming across four 12-week blocks. [See The MES Method](/mes/).
+
+This guide is for people who already have the Google Sheets workbook. The workbook is a hybrid training log built for one hour each day. It combines mobility, engine, and strength. Make a copy, set it up once, then log the next session.
 
 The workbook has 84 sessions laid out across 12 weeks. Four 12-week blocks make a full year of programming. Here's the setup walkthrough from the video, in the order I actually click through it.
 
@@ -111,4 +113,4 @@ Don't overwrite the finished workbook. The record is useful. The new copy is whe
 11. Check the dashboard after a handful of sessions.
 12. After 84 sessions, keep the finished copy and make a new one for the next block.
 
-The MES Method spreadsheet is the product I finished and put online as part of the 30-day goal I wrote about in [The Strangest Secret and the 30-Day Goal I Tried](/lucas-harden/content/the-strangest-secret-book-review/). The current product page is here: [Get The MES Method](/mes/).
+The MES Method spreadsheet is the workbook I finished and put online as part of the 30-day goal I wrote about in [The Strangest Secret and the 30-Day Goal I Tried](/lucas-harden/content/the-strangest-secret-book-review/). New buyers get the web app: [Get The MES Method](/mes/).

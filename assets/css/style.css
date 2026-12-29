@@ -462,6 +462,7 @@ a{color:var(--graphite)}
 }
 .offer-signup h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--graphite)}
 .offer-signup p{margin:0 0 12px;color:var(--graphite-soft);font-size:14px}
+.offer-signup a{color:var(--graphite);font-weight:700}
 .offer-signup form{display:flex;flex-wrap:wrap;gap:8px}
 .offer-signup .ml-form-formContent{flex:1 1 220px}
 .offer-signup input[type="email"]{
