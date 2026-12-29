@@ -124,17 +124,25 @@
 
   function sortItems(items, mode) {
     var copy = items.slice();
+    var rankKey = mode === "rebought" ? "rank_repeat" : mode === "newest" ? "rank_recent" : "rank_top";
+    var ranked = copy.length > 0 && typeof copy[0][rankKey] === "number";
+    if (ranked) {
+      copy.sort(function (a, b) {
+        return (a[rankKey] || 0) - (b[rankKey] || 0);
+      });
+      return copy;
+    }
     if (mode === "rebought") {
       copy.sort(function (a, b) {
-        return (b.times_ordered - a.times_ordered) || (b.score - a.score) || a.title.localeCompare(b.title);
+        return ((b.times_ordered || 0) - (a.times_ordered || 0)) || ((b.score || 0) - (a.score || 0)) || String(a.title || "").localeCompare(String(b.title || ""));
       });
     } else if (mode === "newest") {
       copy.sort(function (a, b) {
-        return String(b.ordered || "").localeCompare(String(a.ordered || "")) || (b.score - a.score);
+        return String(b.ordered || "").localeCompare(String(a.ordered || "")) || ((b.score || 0) - (a.score || 0));
       });
     } else {
       copy.sort(function (a, b) {
-        return (b.score - a.score) || (b.times_ordered - a.times_ordered) || a.title.localeCompare(b.title);
+        return ((b.score || 0) - (a.score || 0)) || ((b.times_ordered || 0) - (a.times_ordered || 0)) || String(a.title || "").localeCompare(String(b.title || ""));
       });
     }
     return copy;
