@@ -24,7 +24,7 @@ The MES Method is a one-time $19 purchase. It gives one person access to the web
 
 The program is general fitness information. It is not medical advice. Talk to a qualified professional before you start or change a training program, especially if you have a health concern.
 
-**Refunds.** If you want a refund for The MES Method, email [support@hardensystems.com](mailto:support@hardensystems.com) within 14 days of purchase.
+**Refunds.** If The MES Method isn't for you, email [support@hardensystems.com](mailto:support@hardensystems.com) from the address you used at checkout within 14 days of purchase, and we'll refund you in full. Refunds usually appear within 5–10 business days, and app access ends when the refund is issued.
 
 ## Intellectual property
 
