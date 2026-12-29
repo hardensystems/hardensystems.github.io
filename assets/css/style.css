@@ -665,6 +665,7 @@ a{color:var(--graphite)}
 .author-links{margin:0}
 
 .trust-page{padding:8px 0 12px;max-width:720px}
+.trust-body,.trust-body a{overflow-wrap:anywhere}
 .trust-page .page-title{margin-top:8px}
 .trust-page .post-meta{margin-bottom:22px}
 .trust-body{
@@ -900,8 +901,8 @@ input.form-control,
   .hub-hero{padding-top:28px}
 }
 @media(max-width:759px){
-  .header-bar{flex-wrap:wrap;align-items:center;padding:10px 0;min-height:0}
-  .nav{justify-content:flex-start;gap:6px 12px}
+  .header-bar{flex-wrap:wrap;align-items:center;padding:10px 20px;min-height:0}
+  .nav{justify-content:flex-start;gap:6px 12px;max-width:100%}
   .nav a{font-size:11px}
   .hub-hero{padding-top:16px}
   .hub-hero h1{font-size:28px}
@@ -1161,6 +1162,13 @@ input.form-control,
   color:var(--graphite-soft);
   font-size:16px;
 }
+.mes-close .mes-legal{
+  margin:18px auto 0;
+  max-width:34ch;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.5;
+}
 .mes-close .mes-policies{
   margin:12px auto 0;
   max-width:none;
@@ -1174,7 +1182,11 @@ input.form-control,
   font-size:14px;
   text-align:center;
 }
-.mes-support a{color:var(--graphite);font-weight:700}
+.mes-close .mes-support{
+  max-width:100%;
+  font-size:14px;
+}
+.mes-support a{color:var(--graphite);font-weight:700;white-space:nowrap}
 
 @media(min-width:760px){
   .mes-hero{padding:64px 24px 36px}
