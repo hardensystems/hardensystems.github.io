@@ -1368,6 +1368,92 @@ input.form-control,
   .mes-shots .mes-phone{width:min(260px,100%)}
 }
 
+.zdb-page .mes-hero h1{font-size:clamp(32px,8vw,68px)}
+.zdb-subtitle{
+  margin:-4px 0 16px;
+  color:var(--graphite-soft);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.zdb-page .zdb-lead{
+  max-width:38ch;
+  font-size:16px;
+}
+.zdb-sheet{
+  max-width:520px;
+  margin:0 auto;
+  background:var(--white);
+  border:1px solid var(--hairline);
+  border-radius:16px;
+  padding:22px 22px 8px;
+  text-align:left;
+}
+.zdb-sheet-kicker{
+  margin:0 0 8px;
+  color:var(--graphite-soft);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.zdb-sheet dl{margin:0}
+.zdb-sheet dl > div{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 0;
+  border-top:1px solid var(--hairline);
+}
+.zdb-sheet dt{
+  margin:0;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.4;
+}
+.zdb-sheet dd{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  white-space:nowrap;
+}
+.zdb-sheet-left dt,
+.zdb-sheet-left dd{font-weight:800}
+.zdb-caption{
+  margin:14px auto 0;
+  max-width:520px;
+  color:var(--graphite-soft);
+  font-size:13px;
+  font-weight:500;
+  text-align:center;
+}
+.zdb-steps li{align-items:flex-start}
+.zdb-need{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.zdb-need li{
+  padding:14px 0;
+  border-top:1px solid var(--hairline);
+  font-size:16px;
+  line-height:1.55;
+}
+.zdb-need li:last-child{border-bottom:1px solid var(--hairline)}
+.zdb-advice{
+  margin:18px auto 0;
+  max-width:36ch;
+  color:var(--graphite-soft);
+  font-size:13px;
+  font-weight:500;
+  line-height:1.5;
+}
+@media(min-width:760px){
+  .zdb-page .zdb-lead{font-size:18px;max-width:42ch}
+  .zdb-sheet{padding:28px 28px 10px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.product-card,.offer-card,.creator-card,.door,.shop-card,.thumb-card,.product-card-arrow,.reveal,.category-door{
