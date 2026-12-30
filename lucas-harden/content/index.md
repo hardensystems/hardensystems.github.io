@@ -47,7 +47,11 @@ description: "Harden Systems content filed by topic: DIY, recipes, fitness, fina
   {% if item.video_id or item.platform == "YouTube" or item.platform == "TikTok" %}{% assign content_kind = "video" %}{% endif %}
   {% if item.external_url contains "youtube.com" or item.external_url contains "youtu.be" or item.external_url contains "tiktok.com" %}{% assign content_kind = "video" %}{% endif %}
   <a class="latest-item" data-content-kind="{{ content_kind }}" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener"{% endif %}>
+    {% if forloop.index <= 4 %}
+    {% include content-thumb.html item=item eager=true %}
+    {% else %}
     {% include content-thumb.html item=item %}
+    {% endif %}
     <div class="latest-text">
       <span class="title">{{ item.title }}</span>
       <span class="tag">{% if item.tags %}{{ item.tags | join: ", " }}{% endif %}</span>

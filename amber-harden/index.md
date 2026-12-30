@@ -2,6 +2,7 @@
 title: Amber Harden
 layout: default
 description: Amber Harden, author of Battle of the Mind, and Radiant Faces face painting in Louisville, CO.
+ads: false
 ---
 <div class="shop-header">
 <h1 class="page-title">Amber Harden</h1>

@@ -9,7 +9,7 @@
    data-track-url="{{ product.link | escape }}">
   <div class="product-card-img{% if product.image_fit == 'cover' %} is-cover{% endif %}{% unless product.image and product.image != "" %} is-fallback{% endunless %}">
     {% if product.image and product.image != "" %}
-    <img src="{% if product.image contains 'http' %}{{ product.image }}{% else %}{{ product.image | relative_url }}{% endif %}" alt="{{ product.title | escape }}">
+    <img src="{% if product.image contains 'http' %}{{ product.image }}{% else %}{{ product.image | relative_url }}{% endif %}" alt="{{ product.title | escape }}" width="480" height="480"{% if include.eager %} decoding="async"{% else %} loading="lazy" decoding="async"{% endif %}>
     {% else %}
     <span class="product-fallback">{{ product.title | escape }}</span>
     {% endif %}

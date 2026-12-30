@@ -25,7 +25,11 @@
 
   <div class="product-grid" data-product-group="featured">
     {% for product in featured_products %}
+    {% if forloop.index <= 4 %}
+    {% include product-card.html eager=true %}
+    {% else %}
     {% include product-card.html %}
+    {% endif %}
     {% endfor %}
   </div>
 

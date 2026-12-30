@@ -210,7 +210,7 @@
         var rel = ownBook ? "noopener noreferrer" : "noopener noreferrer sponsored";
         var image = escapeHtml(item.image || "");
         var photo = image
-          ? '<img src="' + image + '" alt="' + title + '" loading="lazy" referrerpolicy="no-referrer">'
+          ? '<img src="' + image + '" alt="' + title + '" width="500" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
           : '<span class="product-fallback">' + title + "</span>";
         return (
           '<a class="product-card catalog-card" href="' + url + '" target="_blank" rel="' + rel + '"' +

@@ -2,6 +2,7 @@
 title: Terms of Use
 layout: trust
 permalink: /terms/
+ads: false
 eyebrow: Terms
 heading: Terms of Use
 updated_label: December 29, 2026

@@ -4,7 +4,7 @@
   {% assign thumb = "https://img.youtube.com/vi/" | append: thumb_item.video_id | append: "/hqdefault.jpg" %}
 {% endif %}
 {% if thumb %}
-<img class="latest-thumb" src="{% unless thumb contains 'http' %}{{ thumb | relative_url }}{% else %}{{ thumb }}{% endunless %}" alt="">
+<img class="latest-thumb" src="{% unless thumb contains 'http' %}{{ thumb | relative_url }}{% else %}{{ thumb }}{% endunless %}" alt="" width="480" height="360"{% if include.eager %} decoding="async"{% else %} loading="lazy" decoding="async"{% endif %}>
 {% else %}
 {% assign cover_tag = thumb_item.tags | first %}
 {% assign cover_label = thumb_item.cover %}

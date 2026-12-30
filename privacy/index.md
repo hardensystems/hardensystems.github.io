@@ -2,6 +2,7 @@
 title: Privacy Policy
 layout: trust
 permalink: /privacy/
+ads: false
 eyebrow: Privacy
 heading: Privacy Policy
 updated_label: December 29, 2026
