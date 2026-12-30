@@ -8,10 +8,10 @@ layout: default
 </div>
 
 <div class="photo-grid">
-  <img src="{{ '/assets/Pika.jpg' | relative_url }}" alt="Pikachu face paint design">
-  <img src="{{ '/assets/Butterfly.jpg' | relative_url }}" alt="Butterfly face paint design">
-  <img src="{{ '/assets/Frozen.jpg' | relative_url }}" alt="Frozen-themed face paint design">
-  <img src="{{ '/assets/Rhino.jpg' | relative_url }}" alt="Rhino face paint design">
+  <img src="{{ '/assets/Pika-display.jpg' | relative_url }}" alt="Pikachu face paint design" width="900" height="1200">
+  <img src="{{ '/assets/Butterfly-display.jpg' | relative_url }}" alt="Butterfly face paint design" width="900" height="1200" loading="lazy">
+  <img src="{{ '/assets/Frozen-display.jpg' | relative_url }}" alt="Frozen-themed face paint design" width="900" height="1200" loading="lazy">
+  <img src="{{ '/assets/Rhino-display.jpg' | relative_url }}" alt="Rhino face paint design" width="900" height="1200" loading="lazy">
 </div>
 
 <div class="card" style="margin-left:auto;margin-right:auto;margin-top:24px">

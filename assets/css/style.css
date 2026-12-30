@@ -631,6 +631,31 @@ a{color:var(--graphite)}
 .card p{color:var(--graphite-soft);font-size:14px;margin:0 0 16px}
 
 .post-body{max-width:68ch;font-size:16px;color:var(--graphite)}
+.post-body pre,.code-block pre{
+  max-width:100%;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.code-block{position:relative;margin:0 0 16px}
+.code-block pre{margin:0}
+.code-copy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin:8px 0 0;
+  padding:8px 14px;
+  border:1px solid var(--graphite);
+  border-radius:8px;
+  background:var(--graphite);
+  color:var(--snow);
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
 .post-body a{color:var(--graphite);font-weight:600}
 .post-kicker,.post-meta{
   font-size:12px;

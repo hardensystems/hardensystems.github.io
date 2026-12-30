@@ -26,7 +26,7 @@ Collect these before you start:
 
 That's the whole list from the video. I don't add extra pry tools or other battery sizes here, because that's not what I used on this fob.
 
-The YouTube description originally pointed at a short Amazon link for the battery. That short link did not resolve to a verified listing I can stand behind, so I am not using it. If you want a catalog match from this site's Amazon catalog, the listing I can verify is [Amazon Basics 4-Pack CR1632 3 Volt Lithium Coin Cell Battery](https://www.amazon.com/dp/B08J4V11G3?tag=lucaszh-20). That is a catalog match for the CR1632 size named in the video. It is not the link from the video description. As an Amazon Associate I earn from qualifying purchases.
+The battery is a CR1632. One listing that matches that size is [Amazon Basics 4-Pack CR1632 3 Volt Lithium Coin Cell Battery](https://www.amazon.com/dp/B08J4V11G3?tag=lucaszh-20). As an Amazon Associate I earn from qualifying purchases.
 
 ## Step 1: Release the mechanical key
 
