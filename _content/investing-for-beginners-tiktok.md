@@ -21,7 +21,7 @@ This is my personal story. It is not a recommendation to copy my contribution ra
 
 ## I didn't take investing seriously until 2017
 
-I really didn't begin taking investing seriously until 2017. Once I realised that investing is the vehicle that enables a person that's normal like me to become wealthy, that's when I made a change.
+I really didn't begin taking investing seriously until 2017. Once I realized that investing is the vehicle that enables a person that's normal like me to become wealthy, that's when I made a change.
 
 Before that, I spent a lot of my twenties chasing the job title or salary that would make me feel like I'd made it. The money that came in went to the things that felt like progress in the moment. I bought an expensive big flat-screen TV. Then I bought a motorcycle on debt, about $300 a month in payments.
 
@@ -29,7 +29,7 @@ Those purchases weren't mysterious. They were the default. A paycheck arrived, a
 
 ## The video that made $100 a month feel like freedom
 
-The video I saw used a simple picture: invest $100 a month, every month, for 40 years. That actually gave me some level of freedom, because I realised I don't need to chase a job. I could literally become a millionaire being a bus boy by continually investing every month.
+The video I saw used a simple picture: invest $100 a month, every month, for 40 years. That actually gave me some level of freedom, because I realized I don't need to chase a job. I could literally become a millionaire being a bus boy by continually investing every month.
 
 The ending balance in a picture like that depends on what the investments actually earn. I am not treating that example as a forecast. What stuck with me was the habit and the time. A modest amount, repeated every month, for a long time, was a path I could actually walk. I didn't need a different identity first. I needed a contribution I would keep making.
 

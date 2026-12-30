@@ -14,8 +14,20 @@
 {% if seo_image == nil and page.video_id and page.platform == "YouTube" %}
   {% assign seo_image = "https://img.youtube.com/vi/" | append: page.video_id | append: "/hqdefault.jpg" %}
 {% endif %}
-{% if seo_image == nil %}{% assign seo_image = "/assets/Amz.JPG" %}{% endif %}
+{% assign seo_image_fallback = false %}
+{% if seo_image == nil %}
+  {% assign seo_image = "/assets/harden-systems-share.png" %}
+  {% assign seo_image_fallback = true %}
+{% endif %}
 {% unless seo_image contains "http" %}{% assign seo_image = seo_image | absolute_url %}{% endunless %}
+{% assign seo_image_width = page.image_width %}
+{% assign seo_image_height = page.image_height %}
+{% assign seo_image_alt = page.image_alt %}
+{% if seo_image_fallback %}
+  {% assign seo_image_width = 1200 %}
+  {% assign seo_image_height = 630 %}
+  {% assign seo_image_alt = "Harden Systems" %}
+{% endif %}
 <meta name="description" content="{{ seo_description }}">
 <link rel="canonical" href="{{ seo_url }}">
 <meta property="og:site_name" content="Harden Systems">
@@ -24,17 +36,20 @@
 <meta property="og:url" content="{{ seo_url }}">
 <meta property="og:type" content="{% if page.layout == 'content-post' %}article{% else %}website{% endif %}">
 <meta property="og:image" content="{{ seo_image }}">
-{% if page.image_width and page.image_height %}
-<meta property="og:image:width" content="{{ page.image_width }}">
-<meta property="og:image:height" content="{{ page.image_height }}">
+{% if seo_image_width and seo_image_height %}
+<meta property="og:image:width" content="{{ seo_image_width }}">
+<meta property="og:image:height" content="{{ seo_image_height }}">
 {% endif %}
-{% if page.image_alt %}
-<meta property="og:image:alt" content="{{ page.image_alt }}">
+{% if seo_image_alt %}
+<meta property="og:image:alt" content="{{ seo_image_alt }}">
 {% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ seo_title }}">
 <meta name="twitter:description" content="{{ seo_description }}">
 <meta name="twitter:image" content="{{ seo_image }}">
+{% if seo_image_alt %}
+<meta name="twitter:image:alt" content="{{ seo_image_alt }}">
+{% endif %}
 <meta name="google-adsense-account" content="ca-pub-1425910445267103">
 {% unless page.ads == false %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1425910445267103"
@@ -90,7 +105,7 @@
   </div>
 </footer>
 
-<script src="{{ '/assets/js/site.js' | relative_url }}?v=4" defer></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v=5" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "49ac3960df02467490de1b65740b5ba9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

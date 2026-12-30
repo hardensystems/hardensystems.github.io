@@ -200,13 +200,19 @@
         var badge = item.repeat_buy ? '<span class="catalog-badge">Repeat Buy</span>' : "";
         var title = escapeHtml(item.title);
         var category = escapeHtml(item.category);
-        var url = escapeHtml(item.url);
+        var rawUrl = String(item.url || "");
+        var ownBook = rawUrl.indexOf("B0H3F2VDJC") !== -1 || item.asin === "B0H3F2VDJC";
+        if (ownBook) {
+          rawUrl = rawUrl.replace(/([?&])tag=[^&]*/g, "$1").replace(/[?&]$/, "").replace("?&", "?");
+        }
+        var url = escapeHtml(rawUrl);
+        var rel = ownBook ? "noopener noreferrer" : "noopener noreferrer sponsored";
         var image = escapeHtml(item.image || "");
         var photo = image
           ? '<img src="' + image + '" alt="' + title + '" loading="lazy" referrerpolicy="no-referrer">'
           : '<span class="product-fallback">' + title + "</span>";
         return (
-          '<a class="product-card catalog-card" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored"' +
+          '<a class="product-card catalog-card" href="' + url + '" target="_blank" rel="' + rel + '"' +
           ' data-track-product="' + title + '"' +
           ' data-track-section="catalog"' +
           ' data-track-url="' + url + '">' +
