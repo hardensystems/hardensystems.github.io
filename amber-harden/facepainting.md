@@ -1,6 +1,7 @@
 ---
 title: Face Painting
 layout: default
+ads: false
 ---
 <div class="shop-header">
 <h1 class="page-title">Radiant Faces</h1>

@@ -2,6 +2,7 @@
 title: "Fitness"
 layout: default
 permalink: /lucas-harden/content/topics/fitness/
+ads: false
 ---
 <h1 class="page-title">Fitness</h1>
 <p class="page-sub">MES Method content, workouts, and training systems.</p>
@@ -10,7 +11,7 @@ permalink: /lucas-harden/content/topics/fitness/
   {% assign items = site.content | where_exp: "item", "item.tags contains 'fitness'" | sort: "date" | reverse %}
   {% for item in items %}
   <a class="latest-item" href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external_url %} target="_blank" rel="noopener"{% endif %}>
-    {% include content-thumb.html item=item %}
+    {% include content-thumb.html item=item eager=true %}
     <div class="latest-text">
       <span class="title">{{ item.title }}</span>
       <span class="tag">{{ item.date | date: "%b %Y" }}</span>

@@ -49,7 +49,7 @@ layout: default
 
   {% if page.hero_image %}
   <figure class="post-hero">
-    <img src="{% if page.hero_image contains 'http' %}{{ page.hero_image }}{% else %}{{ page.hero_image | relative_url }}{% endif %}" alt="{{ page.title | escape }}">
+    <img src="{% if page.hero_image contains 'http' %}{{ page.hero_image }}{% else %}{{ page.hero_image | relative_url }}{% endif %}" alt="{{ page.title | escape }}" decoding="async">
   </figure>
   {% endif %}
 

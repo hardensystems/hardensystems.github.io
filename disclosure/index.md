@@ -2,6 +2,7 @@
 title: Affiliate and Monetization Disclosure
 layout: trust
 permalink: /disclosure/
+ads: false
 eyebrow: Disclosure
 heading: Affiliate & Monetization Disclosure
 updated_label: December 29, 2026

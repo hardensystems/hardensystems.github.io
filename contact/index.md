@@ -2,6 +2,7 @@
 title: Contact Harden Systems
 layout: trust
 permalink: /contact/
+ads: false
 eyebrow: Contact
 heading: Contact
 subtitle: Reader questions, brand inquiries, and feedback all go to the same inbox.

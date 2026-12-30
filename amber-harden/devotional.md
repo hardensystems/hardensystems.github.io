@@ -1,6 +1,7 @@
 ---
 title: Battle of the Mind
 layout: default
+ads: false
 ---
 <h1 class="page-title">Battle of the Mind</h1>
 <p class="page-sub">A 7-day devotional for women, by Amber Harden.</p>

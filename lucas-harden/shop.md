@@ -37,7 +37,7 @@ description: Amazon products, the Harden Systems storefront, and other recommend
   {% assign item_href = item.link %}
   {% unless item.link contains "http" %}{% assign item_href = item.link | relative_url %}{% endunless %}
   <a class="shop-card" href="{{ item_href }}"{% if item.link contains "http" %} target="_blank" rel="noopener noreferrer{% if item.link contains 'amazon.' or item.link contains 'amzn.to' or item.link contains 'a.co/' %}{% unless item.link contains 'B0H3F2VDJC' %} sponsored{% endunless %}{% endif %}"{% endif %} data-track-product="{{ item.title | escape }}" data-track-section="shop-other" data-track-url="{% if item.link contains 'http' %}{{ item.link | escape }}{% else %}{{ item_href | absolute_url }}{% endif %}">
-    <div class="shop-card-img"><img src="{{ item.logo | relative_url }}" alt="{{ item.title }}"></div>
+    <div class="shop-card-img"><img src="{{ item.logo | relative_url }}" alt="{{ item.title }}" width="480" height="480" loading="lazy" decoding="async"></div>
     <div class="shop-card-title">{{ item.title }}</div>
     <div class="shop-card-sub">{{ item.description }}</div>
   </a>
