@@ -26,6 +26,14 @@ The program is general fitness information. It is not medical advice. Talk to a 
 
 **Refunds.** If The MES Method isn't for you, email [support@hardensystems.com](mailto:support@hardensystems.com) from the address you used at checkout within 14 days of purchase, and we'll refund you in full. Refunds usually appear within 5–10 business days, and app access ends when the refund is issued.
 
+## Zero Drama Budget
+
+Zero Drama Budget (Zero-Based Budget Kit) is a one-time $20 purchase. It is a download: a guide, two spreadsheet workbooks, and instructions and prompts you use with your own AI app. It is not a subscription, and it does not include an AI app or account.
+
+The kit is a budgeting tool. It is not financial, tax or legal advice. You are responsible for checking the numbers and for your own money decisions.
+
+**Refunds.** If Zero Drama Budget isn't for you, email [support@hardensystems.com](mailto:support@hardensystems.com) from the address you used at checkout within 14 days of purchase, and we'll refund you in full. Refunds usually appear within 5–10 business days.
+
 ## Intellectual property
 
 The Harden Systems name, original writing, original photos, and site design belong to Luke Harden / Harden Systems unless a page says otherwise. You may link to public pages and quote short passages with credit. You may not copy substantial portions of the site, republish guides as your own, or use the brand in a way that suggests endorsement without permission.
