@@ -4,7 +4,7 @@ layout: default
 permalink: /lucas-harden/content/topics/recipes/
 ---
 <h1 class="page-title">Homemade Recipes</h1>
-<p class="page-sub">Things I've made from scratch — hair products, electrolyte mixes, and more.</p>
+<p class="page-sub">Things I've made from scratch — electrolyte mixes and more.</p>
 
 <div class="latest-list">
   {% assign items = site.content | where_exp: "item", "item.tags contains 'recipes'" | sort: "date" | reverse %}

@@ -7,7 +7,7 @@ layout: default
 {% if article_image == nil and page.video_id and page.platform == "YouTube" %}
   {% assign article_image = "https://img.youtube.com/vi/" | append: page.video_id | append: "/hqdefault.jpg" %}
 {% endif %}
-{% if article_image == nil %}{% assign article_image = "/assets/Amz.JPG" %}{% endif %}
+{% if article_image == nil %}{% assign article_image = "/assets/harden-systems-share.png" %}{% endif %}
 {% unless article_image contains "http" %}{% assign article_image_abs = article_image | absolute_url %}{% else %}{% assign article_image_abs = article_image %}{% endunless %}
 {% assign article_description = page.description | default: site.description %}
 {% if page.date %}{% assign published_iso = page.date | date_to_xmlschema %}{% else %}{% assign published_iso = site.time | date_to_xmlschema %}{% endif %}

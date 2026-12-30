@@ -794,6 +794,9 @@ a{color:var(--graphite)}
   letter-spacing:-0.03em;
 }
 .trust-email a{text-decoration:none;border-bottom:1px solid var(--silver)}
+@media(max-width:759px){
+  .trust-email{font-size:18px}
+}
 .trust-social-list{
   list-style:none;
   padding:0;

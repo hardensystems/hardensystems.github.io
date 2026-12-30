@@ -5,12 +5,12 @@ permalink: /contact/
 eyebrow: Contact
 heading: Contact
 subtitle: Reader questions, brand inquiries, and feedback all go to the same inbox.
-description: Contact Harden Systems for reader questions, brand inquiries, and feedback. Email jmtluke@gmail.com or find @hardensystems on social.
+description: Contact Harden Systems for reader questions, brand inquiries, and feedback. Email support@hardensystems.com or find @hardensystems on social.
 ---
 
 <div class="trust-card" markdown="1">
 <p class="trust-kicker">Email</p>
-<p class="trust-email"><a href="mailto:jmtluke@gmail.com">jmtluke@gmail.com</a></p>
+<p class="trust-email"><a href="mailto:support@hardensystems.com">support@<wbr>hardensystems.com</a></p>
 <p>Write for product questions, guide corrections, partnership or brand inquiries, and general feedback about hardensystems.com.</p>
 </div>
 

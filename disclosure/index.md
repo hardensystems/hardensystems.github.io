@@ -32,4 +32,4 @@ Commissions do not change the price you pay on Amazon or most partner checkouts.
 
 ## Contact
 
-Questions about this disclosure: [jmtluke@gmail.com](mailto:jmtluke@gmail.com).
+Questions about this disclosure: [support@hardensystems.com](mailto:support@hardensystems.com).
