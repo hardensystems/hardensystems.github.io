@@ -184,10 +184,11 @@
 
     function renderPills() {
       if (!pillsWrap) return;
-      var html = '<button class="catalog-pill' + (!state.category ? " is-active" : "") + '" type="button" data-catalog-category="">All</button>';
+      var html = '<button class="catalog-pill' + (!state.category ? " is-active" : "") + '" type="button" data-catalog-category="" aria-pressed="' + (!state.category ? "true" : "false") + '">All</button>';
       state.categories.forEach(function (cat) {
-        var active = state.category === cat.name ? " is-active" : "";
-        html += '<button class="catalog-pill' + active + '" type="button" data-catalog-category="' + escapeHtml(cat.name) + '">' + escapeHtml(cat.name) + "</button>";
+        var on = state.category === cat.name;
+        var active = on ? " is-active" : "";
+        html += '<button class="catalog-pill' + active + '" type="button" data-catalog-category="' + escapeHtml(cat.name) + '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(cat.name) + "</button>";
       });
       pillsWrap.innerHTML = html;
     }
@@ -372,6 +373,29 @@
   }
 
   setupContentFilters();
+
+  Array.prototype.forEach.call(document.querySelectorAll("pre"), function (pre) {
+    if (pre.closest(".code-block")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "code-block";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "code-copy";
+    button.textContent = "Copy";
+    button.addEventListener("click", function () {
+      var text = pre.innerText.replace(/\n$/, "");
+      function done() {
+        button.textContent = "Copied";
+        window.setTimeout(function () { button.textContent = "Copy"; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      }
+    });
+    wrap.appendChild(button);
+  });
 
   var revealItems = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
