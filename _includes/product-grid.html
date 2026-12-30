@@ -2,7 +2,7 @@
 {% assign featured_products = products | where: "group", "featured" %}
 {% assign parts_products = products | where: "group", "parts" %}
 
-<div class="product-browser" data-product-browser data-catalog-url="{{ '/assets/data/catalog.json' | relative_url }}?v=3" data-shop-url="{{ '/lucas-harden/shop/' | relative_url }}">
+<div class="product-browser" data-product-browser data-catalog-url="{{ '/assets/data/catalog.json' | relative_url }}?v=4" data-shop-url="{{ '/lucas-harden/shop/' | relative_url }}">
   <div class="product-search">
     <label class="visually-hidden" for="product-search-{{ include.search_id | default: 'main' }}">Search products</label>
     <input id="product-search-{{ include.search_id | default: 'main' }}"

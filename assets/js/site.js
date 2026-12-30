@@ -201,7 +201,8 @@
         var title = escapeHtml(item.title);
         var category = escapeHtml(item.category);
         var rawUrl = String(item.url || "");
-        var ownBook = rawUrl.indexOf("B0H3F2VDJC") !== -1 || item.asin === "B0H3F2VDJC";
+        var ownBookAsins = ["B0H3F2VDJC", "B0H4M3GCSH", "B0H3VQG17N", "B0H3C33NFL", "B0H2MR7YC3", "B0H2F1MFDP", "B0H1YZLFTD", "B0H1LCLN8Z"];
+        var ownBook = ownBookAsins.indexOf(item.asin) !== -1 || ownBookAsins.some(function (asin) { return rawUrl.indexOf(asin) !== -1; });
         if (ownBook) {
           rawUrl = rawUrl.replace(/([?&])tag=[^&]*/g, "$1").replace(/[?&]$/, "").replace("?&", "?");
         }
